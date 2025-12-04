@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "locale": "zh-TW",
+    "version": "1.0.0",
+    "lastUpdated": "2025-12-04"
+  },
+  "prefixes": {
+    "base": "*若要了解如何呼叫此類 atproto API 端點，請參閱 [API 主機與認證](/docs/advanced-guides/api-directory) 指南。*",
+    "tools.ozone": "*此端點屬於 [Ozone 審核服務](https://ozone.tools/) API。請求通常需要認證，會先導向使用者的 PDS 實例，再代理至服務代理標頭中 DID 指定的 Ozone 實例。也可能支援管理員認證，直接將請求發送至 Ozone 實例。*",
+    "chat.bsky": "*此端點屬於 Bluesky 聊天（私訊）API。請求通常需要認證，會先導向使用者的 PDS 實例，再透過服務代理標頭設定適當的服務 DID（`did:web:api.bsky.chat`）代理至中央聊天服務。*",
+    "com.atproto.admin": "*此端點屬於 atproto PDS 管理 API。請求通常需要管理員認證，並直接發送至 PDS 實例。*",
+    "com.atproto.sync": "*此端點屬於 atproto 資料庫同步 API。請求通常不需要認證，可發送至 PDS 實例或 Relay 實例。*",
+    "com.atproto.repo": "*此端點屬於 atproto PDS 資料庫管理 API。請求通常需要認證（與 `com.atproto.sync.*` 端點不同），並直接發送至使用者自己的 PDS 實例。*",
+    "com.atproto.server": "*此端點屬於 atproto PDS 伺服器與帳號管理 API。請求通常需要認證，並直接發送至使用者自己的 PDS 實例。*",
+    "app.bsky": "*此端點屬於 Bluesky 應用程式 Lexicon API（`app.bsky.*`）。不需認證的公開端點可直接對公開 Bluesky AppView API 發送請求：https://public.api.bsky.app。認證請求通常會發送至使用者的 PDS，並自動進行服務代理。認證請求可用於公開與非公開端點。*"
+  },
+  "lexicons": {}
+}

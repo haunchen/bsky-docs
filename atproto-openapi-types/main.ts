@@ -1,4 +1,5 @@
 import { expandGlob } from "std/fs/mod.ts";
+import { parse as parseArgs } from "std/flags";
 import { calculateTag, loadLexicon } from "./lib/utils.ts";
 import {
   convertArray,
@@ -9,8 +10,20 @@ import {
   convertString,
   convertToken,
 } from "./lib/converters/mod.ts";
+import { createI18nContext, type Locale } from "./lib/i18n.ts";
 
 import type { OpenAPIV3_1 } from "openapi-types";
+
+// 解析命令列參數
+const args = parseArgs(Deno.args, {
+  string: ["locale"],
+  default: { locale: "en" },
+});
+const locale = args.locale as Locale;
+
+// 初始化 i18n
+const i18n = await createI18nContext(locale);
+console.log(`使用語系: ${locale}`);
 
 const entries = expandGlob("./atproto-openapi-types/lexicons/**/*.json");
 
@@ -47,23 +60,8 @@ for await (const entry of entries) {
       continue;
     }
 
-    let descriptionPrefix = "*To learn more about calling atproto API endpoints like this one, see the [API Hosts and Auth](/docs/advanced-guides/api-directory) guide.*"
-
-    if (id.startsWith("tools.ozone.")) {
-      descriptionPrefix = "*This endpoint is part of the [Ozone moderation service](https://ozone.tools/) APIs. Requests usually require authentication, are directed to the user's PDS instance, and proxied to the Ozone instance indicated by the DID in the service proxying header. Admin authentication may also be possible, with request sent directly to the Ozone instance.*\n\n" + descriptionPrefix
-    } else if (id.startsWith("chat.bsky.")) {
-      descriptionPrefix = "*This endpoint is part of the Bluesky Chat (DMs) APIs. Requests usually require authentication, are directed to the user's PDS instance, and proxied to the single central chat service by setting the appropriate service DID (`did:web:api.bsky.chat`) in the service proxying header.*\n\n" + descriptionPrefix
-    } else if (id.startsWith("com.atproto.admin.")) {
-      descriptionPrefix = "*This endpoint is part of the atproto PDS management APIs. Requests usually require admin authentication and are made directly to the PDS instance.*\n\n" + descriptionPrefix
-    } else if (id.startsWith("com.atproto.sync.")) {
-      descriptionPrefix = "This endpoint is part of the atproto repository synchronization APIs. Requests usually do not require authentication, and can be made to PDS instances or Relay instances.*\n\n" + descriptionPrefix
-    } else if (id.startsWith("com.atproto.repo.")) {
-      descriptionPrefix = "*This endpoint is part of the atproto PDS repository management APIs. Requests usually require authentication (unlike the `com.atproto.sync.*` endpoints), and are made directly to the user's own PDS instance.*\n\n" + descriptionPrefix
-    } else if (id.startsWith("com.atproto.server.")) {
-      descriptionPrefix = "*This endpoint is part of the atproto PDS server and account management APIs. Requests often require authentication and are made directly to the user's own PDS instance.*\n\n" + descriptionPrefix
-    } else if (id.startsWith("app.bsky.")) {
-      descriptionPrefix = "*This endpoint is part of the Bluesky application Lexicon APIs (`app.bsky.*`). Public endpoints which don't require authentication can be made directly against the public Bluesky AppView API: https://public.api.bsky.app. Authenticated requests are usually made to the user's PDS, with automatic service proxying. Authenticated requests can be used for both public and non-public endpoints.*\n\n" + descriptionPrefix
-    }
+    // 使用 i18n 取得翻譯後的前綴
+    const descriptionPrefix = i18n.getPrefix(id);
 
     switch (def.type) {
       case "array":
@@ -74,17 +72,19 @@ for await (const entry of entries) {
           components.schemas![identifier] = {"WARNING": "Schema Docs Have Been Truncated!"};
           break;
         }
-        components.schemas![identifier] = convertObject(id, name, def);
+        components.schemas![identifier] = convertObject(id, name, def, i18n);
         break;
       case "procedure": {
-        const post = await convertProcedure(id, name, def);
+        const post = await convertProcedure(id, name, def, i18n);
 
         if (post) {
+          // 使用翻譯後的 description
+          const translatedDesc = i18n.translate(id, "main", undefined, def.description);
           if (descriptionPrefix) {
-            if (post.description) {
-              post.description = descriptionPrefix + "\n\n" + def.description
+            if (translatedDesc) {
+              post.description = descriptionPrefix + "\n\n" + translatedDesc;
             } else {
-              post.description = descriptionPrefix
+              post.description = descriptionPrefix;
             }
           }
           // @ts-ignore FIXME: Also confused about ArraySchemaObject
@@ -93,14 +93,16 @@ for await (const entry of entries) {
         break;
       }
       case "query": {
-        const get = await convertQuery(id, name, def);
+        const get = await convertQuery(id, name, def, i18n);
 
         if (get) {
+          // 使用翻譯後的 description
+          const translatedDesc = i18n.translate(id, "main", undefined, def.description);
           if (descriptionPrefix) {
-            if (def.description) {
-              get.description = descriptionPrefix + "\n\n" + def.description
+            if (translatedDesc) {
+              get.description = descriptionPrefix + "\n\n" + translatedDesc;
             } else {
-              get.description = descriptionPrefix
+              get.description = descriptionPrefix;
             }
           }
           // @ts-ignore FIXME: Also confused about ArraySchemaObject

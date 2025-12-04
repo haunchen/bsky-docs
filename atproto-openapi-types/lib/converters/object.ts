@@ -9,13 +9,15 @@ import type {
   LexToken,
 } from "@atproto/lexicon";
 import type { OpenAPIV3_1 } from "openapi-types";
+import type { I18nContext } from "../i18n.ts";
 
 export function convertObject(
   id: string,
   name: string,
   object: LexObject,
+  i18n?: I18nContext,
 ): OpenAPIV3_1.SchemaObject {
-  var properties = convertProperties(id, name, object.properties);
+  var properties = convertProperties(id, name, object.properties, i18n);
 
   // TODO: HACK(bnewbold): prevent "MimeTabs missing TabItem" error
   if ((id == "app.bsky.feed.sendInteractions" || id == "chat.bsky.actor.deleteAccount" || id == "tools.ozone.set.deleteSet" || id == "tools.ozone.setting.removeOptions") && Object.keys(properties).length == 0) {
@@ -27,9 +29,12 @@ export function convertObject(
     }
   }
 
+  // 使用翻譯後的描述
+  const translatedDesc = i18n?.translate(id, "property", name, object.description) ?? object.description;
+
   return {
     type: "object",
-    ...(object.description && { description: object.description }),
+    ...(translatedDesc && { description: translatedDesc }),
     ...(object.required && { required: object.required }),
     ...(properties && { properties }),
   };
@@ -39,6 +44,7 @@ function convertProperties(
   id: string,
   name: string,
   properties: LexObject["properties"],
+  i18n?: I18nContext,
 ) {
   if (!properties) return;
 
@@ -49,7 +55,7 @@ function convertProperties(
     if (containsDeprecated) {
       continue;
     }
-    converted[key] = convertProperty(id, name, property);
+    converted[key] = convertProperty(id, name, property, key, i18n);
   }
 
   return converted;
@@ -67,8 +73,16 @@ export function convertProperty(
   id: string,
   name: string,
   property: LexObjectProperty,
+  propertyKey?: string,
+  i18n?: I18nContext,
 ): OpenAPIV3_1.ReferenceObject | OpenAPIV3_1.SchemaObject {
   const type = property.type;
+
+  // 取得翻譯後的描述
+  const getTranslatedDesc = (originalDesc?: string) => {
+    if (!originalDesc) return undefined;
+    return i18n?.translate(id, "property", propertyKey, originalDesc) ?? originalDesc;
+  };
 
   switch (type) {
     case "string":
@@ -83,12 +97,12 @@ export function convertProperty(
         return convertProperty(id, name, {
           type: "union",
           refs: property.knownValues!,
-        });
+        }, propertyKey, i18n);
       }
 
       return {
         type: "string",
-        ...(property.description && { description: property.description }),
+        ...(property.description && { description: getTranslatedDesc(property.description) }),
         ...(property.format && {
           format: convertStringFormat(property.format),
         }),
@@ -111,7 +125,7 @@ export function convertProperty(
     case "boolean":
       return {
         type: "boolean",
-        ...(property.description && { description: property.description }),
+        ...(property.description && { description: getTranslatedDesc(property.description) }),
         ...(property.default && { default: property.default }),
         ...(property.const && { default: true }),
       };
@@ -125,7 +139,7 @@ export function convertProperty(
       return {
         type: "string",
         format: "byte",
-        ...(property.description && { description: property.description }),
+        ...(property.description && { description: getTranslatedDesc(property.description) }),
         ...(property.maxLength !== undefined && {
           maxLength: property.maxLength,
         }),
@@ -148,7 +162,7 @@ export function convertProperty(
     case "array":
       return {
         type: "array",
-        items: convertProperty(id, name, property.items),
+        items: convertProperty(id, name, property.items, propertyKey, i18n),
         ...(property.maxLength !== undefined && {
           maxItems: property.maxLength,
         }),
@@ -157,7 +171,7 @@ export function convertProperty(
       return {
         type: "string",
         format: "token",
-        ...(property.description && { description: property.description }),
+        ...(property.description && { description: getTranslatedDesc(property.description) }),
       };
     case "unknown":
       // AFAICT this is how to tell OpenAPI we don't know the type

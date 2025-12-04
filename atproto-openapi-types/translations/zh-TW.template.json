@@ -1,0 +1,1691 @@
+{
+  "meta": {
+    "locale": "zh-TW",
+    "version": "1.0.0",
+    "lastUpdated": "2025-12-04",
+    "totalKeys": 703
+  },
+  "prefixes": {
+    "base": "",
+    "tools.ozone": "",
+    "chat.bsky": "",
+    "com.atproto.admin": "",
+    "com.atproto.sync": "",
+    "com.atproto.repo": "",
+    "com.atproto.server": "",
+    "app.bsky": ""
+  },
+  "lexicons": {
+    "app.bsky.actor.defs.bskyAppProgressGuide": {
+      "main": "If set, an active progress guide. Once completed, can be set to undefined. Should have unspecced fields tracking progress."
+    },
+    "app.bsky.actor.defs.bskyAppStatePref": {
+      "main": "A grab bag of state that's specific to the bsky.app program. Third-party apps shouldn't use this.",
+      "properties": {
+        "queuedNudges": "An array of tokens which identify nudges (modals, popups, tours, highlight dots) that should be shown to the user.",
+        "nuxs": "Storage for NUXs the user has encountered."
+      }
+    },
+    "app.bsky.actor.defs.contentLabelPref": {
+      "properties": {
+        "labelerDid": "Which labeler does this preference apply to? If undefined, applies globally."
+      }
+    },
+    "app.bsky.actor.defs.feedViewPref": {
+      "properties": {
+        "feed": "The URI of the feed, or an identifier which describes the feed.",
+        "hideReplies": "Hide replies in the feed.",
+        "hideRepliesByUnfollowed": "Hide replies in the feed if they are not by followed users.",
+        "hideRepliesByLikeCount": "Hide replies in the feed if they do not have this number of likes.",
+        "hideReposts": "Hide reposts in the feed.",
+        "hideQuotePosts": "Hide quote posts in the feed."
+      }
+    },
+    "app.bsky.actor.defs.hiddenPostsPref": {
+      "properties": {
+        "items": "A list of URIs of posts the account owner has hidden."
+      }
+    },
+    "app.bsky.actor.defs.interestsPref": {
+      "properties": {
+        "tags": "A list of tags which describe the account owner's interests gathered during onboarding."
+      }
+    },
+    "app.bsky.actor.defs.knownFollowers": {
+      "main": "The subject's followers whom you also follow"
+    },
+    "app.bsky.actor.defs.mutedWord": {
+      "main": "A word that the account owner has muted.",
+      "properties": {
+        "value": "The muted word itself.",
+        "targets": "The intended targets of the muted word.",
+        "actorTarget": "Groups of users to apply the muted word to. If undefined, applies to all users.",
+        "expiresAt": "The date and time at which the muted word will expire and no longer be applied."
+      }
+    },
+    "app.bsky.actor.defs.mutedWordsPref": {
+      "properties": {
+        "items": "A list of words the account owner has muted."
+      }
+    },
+    "app.bsky.actor.defs.nux": {
+      "main": "A new user experiences (NUX) storage object",
+      "properties": {
+        "data": "Arbitrary data for the NUX. The structure is defined by the NUX itself. Limited to 300 characters.",
+        "expiresAt": "The date and time at which the NUX will expire and should be considered completed."
+      }
+    },
+    "app.bsky.actor.defs.personalDetailsPref": {
+      "properties": {
+        "birthDate": "The birth date of account owner."
+      }
+    },
+    "app.bsky.actor.defs.postInteractionSettingsPref": {
+      "main": "Default post interaction settings for the account. These values should be applied as default values when creating new posts. These refs should mirror the threadgate and postgate records exactly.",
+      "properties": {
+        "threadgateAllowRules": "Matches threadgate record. List of rules defining who can reply to this users posts. If value is an empty array, no one can reply. If value is undefined, anyone can reply.",
+        "postgateEmbeddingRules": "Matches postgate record. List of rules defining who can embed this users posts. If value is an empty array or is undefined, no particular rules apply and anyone can embed."
+      }
+    },
+    "app.bsky.actor.defs.statusView": {
+      "properties": {
+        "status": "The status for the account.",
+        "embed": "An optional embed associated with the status.",
+        "expiresAt": "The date when this status will expire. The application might choose to no longer return the status after expiration.",
+        "isActive": "True if the status is not expired, false if it is expired. Only present if expiration was set."
+      }
+    },
+    "app.bsky.actor.defs.threadViewPref": {
+      "properties": {
+        "sort": "Sorting mode for threads.",
+        "prioritizeFollowedUsers": "Show followed users at the top of all replies."
+      }
+    },
+    "app.bsky.actor.defs.verificationPrefs": {
+      "main": "Preferences for how verified accounts appear in the app.",
+      "properties": {
+        "hideBadges": "Hide the blue check badges for verified accounts and trusted verifiers."
+      }
+    },
+    "app.bsky.actor.defs.verificationState": {
+      "main": "Represents the verification information about the user this object is attached to.",
+      "properties": {
+        "verifications": "All verifications issued by trusted verifiers on behalf of this user. Verifications by untrusted verifiers are not included.",
+        "verifiedStatus": "The user's status as a verified account.",
+        "trustedVerifierStatus": "The user's status as a trusted verifier."
+      }
+    },
+    "app.bsky.actor.defs.verificationView": {
+      "main": "An individual verification for an associated subject.",
+      "properties": {
+        "issuer": "The user who issued this verification.",
+        "uri": "The AT-URI of the verification record.",
+        "isValid": "True if the verification passes validation, otherwise false.",
+        "createdAt": "Timestamp when the verification was created."
+      }
+    },
+    "app.bsky.actor.defs.viewerState": {
+      "main": "Metadata about the requesting account's relationship with the subject account. Only has meaningful content for authed requests."
+    },
+    "app.bsky.actor.getPreferences": {
+      "main": "Get private preferences attached to the current account. Expected use is synchronization between multiple devices, and import/export during account migration. Requires auth."
+    },
+    "app.bsky.actor.getProfile": {
+      "main": "Get detailed profile view of an actor. Does not require auth, but contains relevant metadata with auth.",
+      "parameters": {
+        "actor": "Handle or DID of account to fetch profile of."
+      }
+    },
+    "app.bsky.actor.getProfiles": {
+      "main": "Get detailed profile views of multiple actors."
+    },
+    "app.bsky.actor.getSuggestions": {
+      "main": "Get a list of suggested actors. Expected use is discovery of accounts to follow during new account onboarding.",
+      "properties": {
+        "recId": "Snowflake for this recommendation, use when submitting recommendation events."
+      }
+    },
+    "app.bsky.actor.profile": {
+      "main": "A declaration of a Bluesky account profile.",
+      "properties": {
+        "description": "Free-form profile description text.",
+        "avatar": "Small image to be displayed next to posts from account. AKA, 'profile picture'",
+        "banner": "Larger horizontal image to display behind profile view.",
+        "labels": "Self-label values, specific to the Bluesky application, on the overall account."
+      }
+    },
+    "app.bsky.actor.putPreferences": {
+      "main": "Set the private preferences attached to the account."
+    },
+    "app.bsky.actor.searchActors": {
+      "main": "Find actors (profiles) matching search criteria. Does not require auth.",
+      "parameters": {
+        "q": "Search query string. Syntax, phrase, boolean, and faceting is unspecified, but Lucene query syntax is recommended."
+      }
+    },
+    "app.bsky.actor.searchActorsTypeahead": {
+      "main": "Find actor suggestions for a prefix search term. Expected use is for auto-completion during text field entry. Does not require auth.",
+      "parameters": {
+        "q": "Search query prefix; not a full query string."
+      }
+    },
+    "app.bsky.actor.status": {
+      "main": "A declaration of a Bluesky account status.",
+      "properties": {
+        "status": "The status for the account.",
+        "embed": "An optional embed associated with the status.",
+        "durationMinutes": "The duration of the status in minutes. Applications can choose to impose minimum and maximum limits."
+      }
+    },
+    "app.bsky.actor.status.live": {
+      "main": "Advertises an account as currently offering live content."
+    },
+    "app.bsky.embed.defs.aspectRatio": {
+      "main": "width:height represents an aspect ratio. It may be approximate, and may not correspond to absolute dimensions in any given unit."
+    },
+    "app.bsky.embed.external": {
+      "main": "A representation of some externally linked content (eg, a URL and 'card'), embedded in a Bluesky record (eg, a post)."
+    },
+    "app.bsky.embed.images.image": {
+      "properties": {
+        "alt": "Alt text description of the image, for accessibility."
+      }
+    },
+    "app.bsky.embed.images.viewImage": {
+      "properties": {
+        "thumb": "Fully-qualified URL where a thumbnail of the image can be fetched. For example, CDN location provided by the App View.",
+        "fullsize": "Fully-qualified URL where a large version of the image can be fetched. May or may not be the exact original blob. For example, CDN location provided by the App View.",
+        "alt": "Alt text description of the image, for accessibility."
+      }
+    },
+    "app.bsky.embed.record.viewRecord": {
+      "properties": {
+        "value": "The record data itself."
+      }
+    },
+    "app.bsky.embed.video": {
+      "properties": {
+        "video": "The mp4 video file. May be up to 100mb, formerly limited to 50mb.",
+        "alt": "Alt text description of the video, for accessibility."
+      }
+    },
+    "app.bsky.feed.defs.clickthroughAuthor": {
+      "main": "User clicked through to the author of the feed item"
+    },
+    "app.bsky.feed.defs.clickthroughEmbed": {
+      "main": "User clicked through to the embedded content of the feed item"
+    },
+    "app.bsky.feed.defs.clickthroughItem": {
+      "main": "User clicked through to the feed item"
+    },
+    "app.bsky.feed.defs.clickthroughReposter": {
+      "main": "User clicked through to the reposter of the feed item"
+    },
+    "app.bsky.feed.defs.contentModeUnspecified": {
+      "main": "Declares the feed generator returns any types of posts."
+    },
+    "app.bsky.feed.defs.contentModeVideo": {
+      "main": "Declares the feed generator returns posts containing app.bsky.embed.video embeds."
+    },
+    "app.bsky.feed.defs.feedViewPost": {
+      "properties": {
+        "feedContext": "Context provided by feed generator that may be passed back alongside interactions."
+      }
+    },
+    "app.bsky.feed.defs.interaction": {
+      "properties": {
+        "feedContext": "Context on a feed item that was originally supplied by the feed generator on getFeedSkeleton."
+      }
+    },
+    "app.bsky.feed.defs.interactionLike": {
+      "main": "User liked the feed item"
+    },
+    "app.bsky.feed.defs.interactionQuote": {
+      "main": "User quoted the feed item"
+    },
+    "app.bsky.feed.defs.interactionReply": {
+      "main": "User replied to the feed item"
+    },
+    "app.bsky.feed.defs.interactionRepost": {
+      "main": "User reposted the feed item"
+    },
+    "app.bsky.feed.defs.interactionSeen": {
+      "main": "Feed item was seen by user"
+    },
+    "app.bsky.feed.defs.interactionShare": {
+      "main": "User shared the feed item"
+    },
+    "app.bsky.feed.defs.replyRef": {
+      "properties": {
+        "grandparentAuthor": "When parent is a reply to another post, this is the author of that post."
+      }
+    },
+    "app.bsky.feed.defs.requestLess": {
+      "main": "Request that less content like the given feed item be shown in the feed"
+    },
+    "app.bsky.feed.defs.requestMore": {
+      "main": "Request that more content like the given feed item be shown in the feed"
+    },
+    "app.bsky.feed.defs.skeletonFeedPost": {
+      "properties": {
+        "feedContext": "Context that will be passed through to client and may be passed to feed generator back alongside interactions."
+      }
+    },
+    "app.bsky.feed.defs.threadContext": {
+      "main": "Metadata about this post within the context of the thread it is in."
+    },
+    "app.bsky.feed.defs.viewerState": {
+      "main": "Metadata about the requesting account's relationship with the subject content. Only has meaningful content for authed requests."
+    },
+    "app.bsky.feed.describeFeedGenerator": {
+      "main": "Get information about a feed generator, including policies and offered feed URIs. Does not require auth; implemented by Feed Generator services (not App View)."
+    },
+    "app.bsky.feed.generator": {
+      "main": "Record declaring of the existence of a feed generator, and containing metadata about it. The record can exist in any repository.",
+      "properties": {
+        "acceptsInteractions": "Declaration that a feed accepts feedback interactions from a client through app.bsky.feed.sendInteractions",
+        "labels": "Self-label values"
+      }
+    },
+    "app.bsky.feed.getActorFeeds": {
+      "main": "Get a list of feeds (feed generator records) created by the actor (in the actor's repo)."
+    },
+    "app.bsky.feed.getActorLikes": {
+      "main": "Get a list of posts liked by an actor. Requires auth, actor must be the requesting account."
+    },
+    "app.bsky.feed.getAuthorFeed": {
+      "main": "Get a view of an actor's 'author feed' (post and reposts by the author). Does not require auth.",
+      "parameters": {
+        "filter": "Combinations of post/repost types to include in response."
+      }
+    },
+    "app.bsky.feed.getFeed": {
+      "main": "Get a hydrated feed from an actor's selected feed generator. Implemented by App View."
+    },
+    "app.bsky.feed.getFeedGenerator": {
+      "main": "Get information about a feed generator. Implemented by AppView.",
+      "parameters": {
+        "feed": "AT-URI of the feed generator record."
+      },
+      "properties": {
+        "isOnline": "Indicates whether the feed generator service has been online recently, or else seems to be inactive.",
+        "isValid": "Indicates whether the feed generator service is compatible with the record declaration."
+      }
+    },
+    "app.bsky.feed.getFeedGenerators": {
+      "main": "Get information about a list of feed generators."
+    },
+    "app.bsky.feed.getFeedSkeleton": {
+      "main": "Get a skeleton of a feed provided by a feed generator. Auth is optional, depending on provider requirements, and provides the DID of the requester. Implemented by Feed Generator Service.",
+      "parameters": {
+        "feed": "Reference to feed generator record describing the specific feed being requested."
+      }
+    },
+    "app.bsky.feed.getLikes": {
+      "main": "Get like records which reference a subject (by AT-URI and CID).",
+      "parameters": {
+        "uri": "AT-URI of the subject (eg, a post record).",
+        "cid": "CID of the subject record (aka, specific version of record), to filter likes."
+      }
+    },
+    "app.bsky.feed.getListFeed": {
+      "main": "Get a feed of recent posts from a list (posts and reposts from any actors on the list). Does not require auth.",
+      "parameters": {
+        "list": "Reference (AT-URI) to the list record."
+      }
+    },
+    "app.bsky.feed.getPostThread": {
+      "main": "Get posts in a thread. Does not require auth, but additional metadata and filtering will be applied for authed requests.",
+      "parameters": {
+        "uri": "Reference (AT-URI) to post record.",
+        "depth": "How many levels of reply depth should be included in response.",
+        "parentHeight": "How many levels of parent (and grandparent, etc) post to include."
+      }
+    },
+    "app.bsky.feed.getPosts": {
+      "main": "Gets post views for a specified list of posts (by AT-URI). This is sometimes referred to as 'hydrating' a 'feed skeleton'.",
+      "parameters": {
+        "uris": "List of post AT-URIs to return hydrated views for."
+      }
+    },
+    "app.bsky.feed.getQuotes": {
+      "main": "Get a list of quotes for a given post.",
+      "parameters": {
+        "uri": "Reference (AT-URI) of post record",
+        "cid": "If supplied, filters to quotes of specific version (by CID) of the post record."
+      }
+    },
+    "app.bsky.feed.getRepostedBy": {
+      "main": "Get a list of reposts for a given post.",
+      "parameters": {
+        "uri": "Reference (AT-URI) of post record",
+        "cid": "If supplied, filters to reposts of specific version (by CID) of the post record."
+      }
+    },
+    "app.bsky.feed.getSuggestedFeeds": {
+      "main": "Get a list of suggested feeds (feed generators) for the requesting account."
+    },
+    "app.bsky.feed.getTimeline": {
+      "main": "Get a view of the requesting account's home timeline. This is expected to be some form of reverse-chronological feed.",
+      "parameters": {
+        "algorithm": "Variant 'algorithm' for timeline. Implementation-specific. NOTE: most feed flexibility has been moved to feed generator mechanism."
+      }
+    },
+    "app.bsky.feed.like": {
+      "main": "Record declaring a 'like' of a piece of subject content."
+    },
+    "app.bsky.feed.post": {
+      "main": "Record containing a Bluesky post.",
+      "properties": {
+        "text": "The primary post content. May be an empty string, if there are embeds.",
+        "facets": "Annotations of text (mentions, URLs, hashtags, etc)",
+        "langs": "Indicates human language of post primary text content.",
+        "labels": "Self-label values for this post. Effectively content warnings.",
+        "tags": "Additional hashtags, in addition to any included in post text and facets.",
+        "createdAt": "Client-declared timestamp when this post was originally created."
+      }
+    },
+    "app.bsky.feed.postgate": {
+      "main": "Record defining interaction rules for a post. The record key (rkey) of the postgate record must match the record key of the post, and that record must be in the same repository.",
+      "properties": {
+        "post": "Reference (AT-URI) to the post record.",
+        "detachedEmbeddingUris": "List of AT-URIs embedding this post that the author has detached from.",
+        "embeddingRules": "List of rules defining who can embed this post. If value is an empty array or is undefined, no particular rules apply and anyone can embed."
+      }
+    },
+    "app.bsky.feed.postgate.disableRule": {
+      "main": "Disables embedding of this post."
+    },
+    "app.bsky.feed.repost": {
+      "main": "Record representing a 'repost' of an existing Bluesky post."
+    },
+    "app.bsky.feed.searchPosts": {
+      "main": "Find posts matching search criteria, returning views of those posts.",
+      "parameters": {
+        "q": "Search query string; syntax, phrase, boolean, and faceting is unspecified, but Lucene query syntax is recommended.",
+        "sort": "Specifies the ranking order of results.",
+        "since": "Filter results for posts after the indicated datetime (inclusive). Expected to use 'sortAt' timestamp, which may not match 'createdAt'. Can be a datetime, or just an ISO date (YYYY-MM-DD).",
+        "until": "Filter results for posts before the indicated datetime (not inclusive). Expected to use 'sortAt' timestamp, which may not match 'createdAt'. Can be a datetime, or just an ISO date (YYY-MM-DD).",
+        "mentions": "Filter to posts which mention the given account. Handles are resolved to DID before query-time. Only matches rich-text facet mentions.",
+        "author": "Filter to posts by the given account. Handles are resolved to DID before query-time.",
+        "lang": "Filter to posts in the given language. Expected to be based on post language field, though server may override language detection.",
+        "domain": "Filter to posts with URLs (facet links or embeds) linking to the given domain (hostname). Server may apply hostname normalization.",
+        "url": "Filter to posts with links (facet links or embeds) pointing to this URL. Server may apply URL normalization or fuzzy matching.",
+        "tag": "Filter to posts with the given tag (hashtag), based on rich-text facet or tag field. Do not include the hash (#) prefix. Multiple tags can be specified, with 'AND' matching.",
+        "cursor": "Optional pagination mechanism; may not necessarily allow scrolling through entire result set."
+      },
+      "properties": {
+        "hitsTotal": "Count of search hits. Optional, may be rounded/truncated, and may not be possible to paginate through all hits."
+      }
+    },
+    "app.bsky.feed.sendInteractions": {
+      "main": "Send information about interactions with feed items back to the feed generator that served them."
+    },
+    "app.bsky.feed.threadgate": {
+      "main": "Record defining interaction gating rules for a thread (aka, reply controls). The record key (rkey) of the threadgate record must match the record key of the thread's root post, and that record must be in the same repository.",
+      "properties": {
+        "post": "Reference (AT-URI) to the post record.",
+        "allow": "List of rules defining who can reply to this post. If value is an empty array, no one can reply. If value is undefined, anyone can reply.",
+        "hiddenReplies": "List of hidden reply URIs."
+      }
+    },
+    "app.bsky.feed.threadgate.followerRule": {
+      "main": "Allow replies from actors who follow you."
+    },
+    "app.bsky.feed.threadgate.followingRule": {
+      "main": "Allow replies from actors you follow."
+    },
+    "app.bsky.feed.threadgate.listRule": {
+      "main": "Allow replies from actors on a list."
+    },
+    "app.bsky.feed.threadgate.mentionRule": {
+      "main": "Allow replies from actors mentioned in your post."
+    },
+    "app.bsky.graph.block": {
+      "main": "Record declaring a 'block' relationship against another account. NOTE: blocks are public in Bluesky; see blog posts for details.",
+      "properties": {
+        "subject": "DID of the account to be blocked."
+      }
+    },
+    "app.bsky.graph.defs.curatelist": {
+      "main": "A list of actors used for curation purposes such as list feeds or interaction gating."
+    },
+    "app.bsky.graph.defs.modlist": {
+      "main": "A list of actors to apply an aggregate moderation action (mute/block) on."
+    },
+    "app.bsky.graph.defs.notFoundActor": {
+      "main": "indicates that a handle or DID could not be resolved"
+    },
+    "app.bsky.graph.defs.referencelist": {
+      "main": "A list of actors used for only for reference purposes such as within a starter pack."
+    },
+    "app.bsky.graph.defs.relationship": {
+      "main": "lists the bi-directional graph relationships between one actor (not indicated in the object), and the target actors (the DID included in the object)",
+      "properties": {
+        "following": "if the actor follows this DID, this is the AT-URI of the follow record",
+        "followedBy": "if the actor is followed by this DID, contains the AT-URI of the follow record"
+      }
+    },
+    "app.bsky.graph.follow": {
+      "main": "Record declaring a social 'follow' relationship of another account. Duplicate follows will be ignored by the AppView."
+    },
+    "app.bsky.graph.getActorStarterPacks": {
+      "main": "Get a list of starter packs created by the actor."
+    },
+    "app.bsky.graph.getBlocks": {
+      "main": "Enumerates which accounts the requesting account is currently blocking. Requires auth."
+    },
+    "app.bsky.graph.getFollowers": {
+      "main": "Enumerates accounts which follow a specified account (actor)."
+    },
+    "app.bsky.graph.getFollows": {
+      "main": "Enumerates accounts which a specified account (actor) follows."
+    },
+    "app.bsky.graph.getKnownFollowers": {
+      "main": "Enumerates accounts which follow a specified account (actor) and are followed by the viewer."
+    },
+    "app.bsky.graph.getList": {
+      "main": "Gets a 'view' (with additional context) of a specified list.",
+      "parameters": {
+        "list": "Reference (AT-URI) of the list record to hydrate."
+      }
+    },
+    "app.bsky.graph.getListBlocks": {
+      "main": "Get mod lists that the requesting account (actor) is blocking. Requires auth."
+    },
+    "app.bsky.graph.getListMutes": {
+      "main": "Enumerates mod lists that the requesting account (actor) currently has muted. Requires auth."
+    },
+    "app.bsky.graph.getLists": {
+      "main": "Enumerates the lists created by a specified account (actor).",
+      "parameters": {
+        "actor": "The account (actor) to enumerate lists from."
+      }
+    },
+    "app.bsky.graph.getMutes": {
+      "main": "Enumerates accounts that the requesting account (actor) currently has muted. Requires auth."
+    },
+    "app.bsky.graph.getRelationships": {
+      "main": "Enumerates public relationships between one account, and a list of other accounts. Does not require auth.",
+      "parameters": {
+        "actor": "Primary account requesting relationships for.",
+        "others": "List of 'other' accounts to be related back to the primary."
+      }
+    },
+    "app.bsky.graph.getStarterPack": {
+      "main": "Gets a view of a starter pack.",
+      "parameters": {
+        "starterPack": "Reference (AT-URI) of the starter pack record."
+      }
+    },
+    "app.bsky.graph.getStarterPacks": {
+      "main": "Get views for a list of starter packs."
+    },
+    "app.bsky.graph.getSuggestedFollowsByActor": {
+      "main": "Enumerates follows similar to a given account (actor). Expected use is to recommend additional accounts immediately after following one account.",
+      "properties": {
+        "isFallback": "If true, response has fallen-back to generic results, and is not scoped using relativeToDid",
+        "recId": "Snowflake for this recommendation, use when submitting recommendation events."
+      }
+    },
+    "app.bsky.graph.list": {
+      "main": "Record representing a list of accounts (actors). Scope includes both moderation-oriented lists and curration-oriented lists.",
+      "properties": {
+        "purpose": "Defines the purpose of the list (aka, moderation-oriented or curration-oriented)",
+        "name": "Display name for list; can not be empty."
+      }
+    },
+    "app.bsky.graph.listblock": {
+      "main": "Record representing a block relationship against an entire an entire list of accounts (actors).",
+      "properties": {
+        "subject": "Reference (AT-URI) to the mod list record."
+      }
+    },
+    "app.bsky.graph.listitem": {
+      "main": "Record representing an account's inclusion on a specific list. The AppView will ignore duplicate listitem records.",
+      "properties": {
+        "subject": "The account which is included on the list.",
+        "list": "Reference (AT-URI) to the list record (app.bsky.graph.list)."
+      }
+    },
+    "app.bsky.graph.muteActor": {
+      "main": "Creates a mute relationship for the specified account. Mutes are private in Bluesky. Requires auth."
+    },
+    "app.bsky.graph.muteActorList": {
+      "main": "Creates a mute relationship for the specified list of accounts. Mutes are private in Bluesky. Requires auth."
+    },
+    "app.bsky.graph.muteThread": {
+      "main": "Mutes a thread preventing notifications from the thread and any of its children. Mutes are private in Bluesky. Requires auth."
+    },
+    "app.bsky.graph.searchStarterPacks": {
+      "main": "Find starter packs matching search criteria. Does not require auth.",
+      "parameters": {
+        "q": "Search query string. Syntax, phrase, boolean, and faceting is unspecified, but Lucene query syntax is recommended."
+      }
+    },
+    "app.bsky.graph.starterpack": {
+      "main": "Record defining a starter pack of actors and feeds for new users.",
+      "properties": {
+        "name": "Display name for starter pack; can not be empty.",
+        "list": "Reference (AT-URI) to the list record."
+      }
+    },
+    "app.bsky.graph.unmuteActor": {
+      "main": "Unmutes the specified account. Requires auth."
+    },
+    "app.bsky.graph.unmuteActorList": {
+      "main": "Unmutes the specified list of accounts. Requires auth."
+    },
+    "app.bsky.graph.unmuteThread": {
+      "main": "Unmutes the specified thread. Requires auth."
+    },
+    "app.bsky.graph.verification": {
+      "main": "Record declaring a verification relationship between two accounts. Verifications are only considered valid by an app if issued by an account the app considers trusted.",
+      "properties": {
+        "subject": "DID of the subject the verification applies to.",
+        "handle": "Handle of the subject the verification applies to at the moment of verifying, which might not be the same at the time of viewing. The verification is only valid if the current handle matches the one at the time of verifying.",
+        "displayName": "Display name of the subject the verification applies to at the moment of verifying, which might not be the same at the time of viewing. The verification is only valid if the current displayName matches the one at the time of verifying.",
+        "createdAt": "Date of when the verification was created."
+      }
+    },
+    "app.bsky.labeler.defs.labelerPolicies": {
+      "properties": {
+        "labelValues": "The label values which this labeler publishes. May include global or custom labels.",
+        "labelValueDefinitions": "Label values created by this labeler and scoped exclusively to it. Labels defined here will override global label definitions for this labeler."
+      }
+    },
+    "app.bsky.labeler.defs.labelerViewDetailed": {
+      "properties": {
+        "reasonTypes": "The set of report reason 'codes' which are in-scope for this service to review and action. These usually align to policy categories. If not defined (distinct from empty array), all reason types are allowed.",
+        "subjectTypes": "The set of subject types (account, record, etc) this service accepts reports on.",
+        "subjectCollections": "Set of record types (collection NSIDs) which can be reported to this service. If not defined (distinct from empty array), default is any record type."
+      }
+    },
+    "app.bsky.labeler.getServices": {
+      "main": "Get information about a list of labeler services."
+    },
+    "app.bsky.labeler.service": {
+      "main": "A declaration of the existence of labeler service.",
+      "properties": {
+        "reasonTypes": "The set of report reason 'codes' which are in-scope for this service to review and action. These usually align to policy categories. If not defined (distinct from empty array), all reason types are allowed.",
+        "subjectTypes": "The set of subject types (account, record, etc) this service accepts reports on.",
+        "subjectCollections": "Set of record types (collection NSIDs) which can be reported to this service. If not defined (distinct from empty array), default is any record type."
+      }
+    },
+    "app.bsky.notification.getUnreadCount": {
+      "main": "Count the number of unread notifications for the requesting account. Requires auth."
+    },
+    "app.bsky.notification.listNotifications": {
+      "main": "Enumerate notifications for the requesting account. Requires auth.",
+      "parameters": {
+        "reasons": "Notification reasons to include in response."
+      }
+    },
+    "app.bsky.notification.listNotifications.notification": {
+      "properties": {
+        "reason": "Expected values are 'like', 'repost', 'follow', 'mention', 'reply', 'quote', 'starterpack-joined', 'verified', and 'unverified'."
+      }
+    },
+    "app.bsky.notification.putPreferences": {
+      "main": "Set notification-related preferences for an account. Requires auth."
+    },
+    "app.bsky.notification.registerPush": {
+      "main": "Register to receive push notifications, via a specified service, for the requesting account. Requires auth."
+    },
+    "app.bsky.notification.updateSeen": {
+      "main": "Notify server that the requesting account has seen notifications. Requires auth."
+    },
+    "app.bsky.richtext.facet": {
+      "main": "Annotation of a sub-string within rich text."
+    },
+    "app.bsky.richtext.facet.byteSlice": {
+      "main": "Specifies the sub-string range a facet feature applies to. Start index is inclusive, end index is exclusive. Indices are zero-indexed, counting bytes of the UTF-8 encoded text. NOTE: some languages, like Javascript, use UTF-16 or Unicode codepoints for string slice indexing; in these languages, convert to byte arrays before working with facets."
+    },
+    "app.bsky.richtext.facet.link": {
+      "main": "Facet feature for a URL. The text URL may have been simplified or truncated, but the facet reference should be a complete URL."
+    },
+    "app.bsky.richtext.facet.mention": {
+      "main": "Facet feature for mention of another account. The text is usually a handle, including a '@' prefix, but the facet reference is a DID."
+    },
+    "app.bsky.richtext.facet.tag": {
+      "main": "Facet feature for a hashtag. The text usually includes a '#' prefix, but the facet reference should not (except in the case of 'double hash tags')."
+    },
+    "app.bsky.video.defs.jobStatus": {
+      "properties": {
+        "state": "The state of the video processing job. All values not listed as a known value indicate that the job is in process.",
+        "progress": "Progress within the current processing state."
+      }
+    },
+    "app.bsky.video.getJobStatus": {
+      "main": "Get status details for a video processing job."
+    },
+    "app.bsky.video.getUploadLimits": {
+      "main": "Get video upload limits for the authenticated user."
+    },
+    "app.bsky.video.uploadVideo": {
+      "main": "Upload a video to be processed then stored on the PDS."
+    },
+    "chat.bsky.actor.declaration": {
+      "main": "A declaration of a Bluesky chat account."
+    },
+    "chat.bsky.actor.defs.profileViewBasic": {
+      "properties": {
+        "chatDisabled": "Set to true when the actor cannot actively participate in conversations"
+      }
+    },
+    "chat.bsky.convo.addReaction": {
+      "main": "Adds an emoji reaction to a message. Requires authentication. It is idempotent, so multiple calls from the same user with the same emoji result in a single reaction."
+    },
+    "chat.bsky.convo.defs.messageInput": {
+      "properties": {
+        "facets": "Annotations of text (mentions, URLs, hashtags, etc)"
+      }
+    },
+    "chat.bsky.convo.defs.messageView": {
+      "properties": {
+        "facets": "Annotations of text (mentions, URLs, hashtags, etc)",
+        "reactions": "Reactions to this message, in ascending order of creation time."
+      }
+    },
+    "chat.bsky.convo.getConvoAvailability": {
+      "main": "Get whether the requester and the other members can chat. If an existing convo is found for these members, it is returned."
+    },
+    "chat.bsky.convo.removeReaction": {
+      "main": "Removes an emoji reaction from a message. Requires authentication. It is idempotent, so multiple calls from the same user with the same emoji result in that reaction not being present, even if it already wasn't."
+    },
+    "chat.bsky.moderation.getMessageContext": {
+      "parameters": {
+        "convoId": "Conversation that the message is from. NOTE: this field will eventually be required."
+      }
+    },
+    "com.atproto.admin.deleteAccount": {
+      "main": "Delete a user account as an administrator."
+    },
+    "com.atproto.admin.disableAccountInvites": {
+      "main": "Disable an account from receiving new invite codes, but does not invalidate existing codes.",
+      "properties": {
+        "note": "Optional reason for disabled invites."
+      }
+    },
+    "com.atproto.admin.disableInviteCodes": {
+      "main": "Disable some set of codes and/or all codes associated with a set of users."
+    },
+    "com.atproto.admin.enableAccountInvites": {
+      "main": "Re-enable an account's ability to receive invite codes.",
+      "properties": {
+        "note": "Optional reason for enabled invites."
+      }
+    },
+    "com.atproto.admin.getAccountInfo": {
+      "main": "Get details about an account."
+    },
+    "com.atproto.admin.getAccountInfos": {
+      "main": "Get details about some accounts."
+    },
+    "com.atproto.admin.getInviteCodes": {
+      "main": "Get an admin view of invite codes."
+    },
+    "com.atproto.admin.getSubjectStatus": {
+      "main": "Get the service-specific admin status of a subject (account, record, or blob)."
+    },
+    "com.atproto.admin.searchAccounts": {
+      "main": "Get list of accounts that matches your search query."
+    },
+    "com.atproto.admin.sendEmail": {
+      "main": "Send email to a user's account email address.",
+      "properties": {
+        "comment": "Additional comment by the sender that won't be used in the email itself but helpful to provide more context for moderators/reviewers"
+      }
+    },
+    "com.atproto.admin.updateAccountEmail": {
+      "main": "Administrative action to update an account's email.",
+      "properties": {
+        "account": "The handle or DID of the repo."
+      }
+    },
+    "com.atproto.admin.updateAccountHandle": {
+      "main": "Administrative action to update an account's handle."
+    },
+    "com.atproto.admin.updateAccountPassword": {
+      "main": "Update the password for a user account as an administrator."
+    },
+    "com.atproto.admin.updateAccountSigningKey": {
+      "main": "Administrative action to update an account's signing key in their Did document.",
+      "properties": {
+        "signingKey": "Did-key formatted public key"
+      }
+    },
+    "com.atproto.admin.updateSubjectStatus": {
+      "main": "Update the service-specific admin status of a subject (account, record, or blob)."
+    },
+    "com.atproto.identity.defs.identityInfo": {
+      "properties": {
+        "handle": "The validated handle of the account; or 'handle.invalid' if the handle did not bi-directionally match the DID document.",
+        "didDoc": "The complete DID document for the identity."
+      }
+    },
+    "com.atproto.identity.getRecommendedDidCredentials": {
+      "main": "Describe the credentials that should be included in the DID doc of an account that is migrating to this service.",
+      "properties": {
+        "rotationKeys": "Recommended rotation keys for PLC dids. Should be undefined (or ignored) for did:webs."
+      }
+    },
+    "com.atproto.identity.refreshIdentity": {
+      "main": "Request that the server re-resolve an identity (DID and handle). The server may ignore this request, or require authentication, depending on the role, implementation, and policy of the server."
+    },
+    "com.atproto.identity.requestPlcOperationSignature": {
+      "main": "Request an email with a code to in order to request a signed PLC operation. Requires Auth."
+    },
+    "com.atproto.identity.resolveDid": {
+      "main": "Resolves DID to DID document. Does not bi-directionally verify handle.",
+      "parameters": {
+        "did": "DID to resolve."
+      },
+      "properties": {
+        "didDoc": "The complete DID document for the identity."
+      }
+    },
+    "com.atproto.identity.resolveHandle": {
+      "main": "Resolves an atproto handle (hostname) to a DID. Does not necessarily bi-directionally verify against the the DID document.",
+      "parameters": {
+        "handle": "The handle to resolve."
+      }
+    },
+    "com.atproto.identity.resolveIdentity": {
+      "main": "Resolves an identity (DID or Handle) to a full identity (DID document and verified handle).",
+      "parameters": {
+        "identifier": "Handle or DID to resolve."
+      }
+    },
+    "com.atproto.identity.signPlcOperation": {
+      "main": "Signs a PLC operation to update some value(s) in the requesting DID's document.",
+      "properties": {
+        "token": "A token received through com.atproto.identity.requestPlcOperationSignature"
+      }
+    },
+    "com.atproto.identity.submitPlcOperation": {
+      "main": "Validates a PLC operation to ensure that it doesn't violate a service's constraints or get the identity into a bad state, then submits it to the PLC registry"
+    },
+    "com.atproto.identity.updateHandle": {
+      "main": "Updates the current account's handle. Verifies handle validity, and updates did:plc document if necessary. Implemented by PDS, and requires auth.",
+      "properties": {
+        "handle": "The new handle."
+      }
+    },
+    "com.atproto.label.defs.label": {
+      "main": "Metadata tag on an atproto resource (eg, repo or record).",
+      "properties": {
+        "ver": "The AT Protocol version of the label object.",
+        "src": "DID of the actor who created this label.",
+        "uri": "AT URI of the record, repository (account), or other resource that this label applies to.",
+        "cid": "Optionally, CID specifying the specific version of 'uri' resource this label applies to.",
+        "val": "The short string name of the value or type of this label.",
+        "neg": "If true, this is a negation label, overwriting a previous label.",
+        "cts": "Timestamp when this label was created.",
+        "exp": "Timestamp at which this label expires (no longer applies).",
+        "sig": "Signature of dag-cbor encoded label."
+      }
+    },
+    "com.atproto.label.defs.labelValueDefinition": {
+      "main": "Declares a label value and its expected interpretations and behaviors.",
+      "properties": {
+        "identifier": "The value of the label being defined. Must only include lowercase ascii and the '-' character ([a-z-]+).",
+        "severity": "How should a client visually convey this label? 'inform' means neutral and informational; 'alert' means negative and warning; 'none' means show nothing.",
+        "blurs": "What should this label hide in the UI, if applied? 'content' hides all of the target; 'media' hides the images/video/audio; 'none' hides nothing.",
+        "defaultSetting": "The default setting for this label.",
+        "adultOnly": "Does the user need to have adult content enabled in order to configure this label?"
+      }
+    },
+    "com.atproto.label.defs.labelValueDefinitionStrings": {
+      "main": "Strings which describe the label in the UI, localized into a specific language.",
+      "properties": {
+        "lang": "The code of the language these strings are written in.",
+        "name": "A short human-readable name for the label.",
+        "description": "A longer description of what the label means and why it might be applied."
+      }
+    },
+    "com.atproto.label.defs.selfLabel": {
+      "main": "Metadata tag on an atproto record, published by the author within the record. Note that schemas should use #selfLabels, not #selfLabel.",
+      "properties": {
+        "val": "The short string name of the value or type of this label."
+      }
+    },
+    "com.atproto.label.defs.selfLabels": {
+      "main": "Metadata tags on an atproto record, published by the author within the record."
+    },
+    "com.atproto.label.queryLabels": {
+      "main": "Find labels relevant to the provided AT-URI patterns. Public endpoint for moderation services, though may return different or additional results with auth.",
+      "parameters": {
+        "uriPatterns": "List of AT URI patterns to match (boolean 'OR'). Each may be a prefix (ending with '*'; will match inclusive of the string leading to '*'), or a full URI.",
+        "sources": "Optional list of label sources (DIDs) to filter on."
+      }
+    },
+    "com.atproto.label.subscribeLabels": {
+      "main": "Subscribe to stream of labels (and negations). Public endpoint implemented by mod services. Uses same sequencing scheme as repo event stream.",
+      "parameters": {
+        "cursor": "The last known event seq number to backfill from."
+      }
+    },
+    "com.atproto.lexicon.schema": {
+      "main": "Representation of Lexicon schemas themselves, when published as atproto records. Note that the schema language is not defined in Lexicon; this meta schema currently only includes a single version field ('lexicon'). See the atproto specifications for description of the other expected top-level fields ('id', 'defs', etc).",
+      "properties": {
+        "lexicon": "Indicates the 'version' of the Lexicon language. Must be '1' for the current atproto/Lexicon schema system."
+      }
+    },
+    "com.atproto.moderation.createReport": {
+      "main": "Submit a moderation report regarding an atproto account or record. Implemented by moderation services (with PDS proxying), and requires auth.",
+      "properties": {
+        "reasonType": "Indicates the broad category of violation the report is for.",
+        "reason": "Additional context about the content and violation."
+      }
+    },
+    "com.atproto.moderation.defs.reasonAppeal": {
+      "main": "Appeal: appeal a previously taken moderation action"
+    },
+    "com.atproto.moderation.defs.reasonMisleading": {
+      "main": "Misleading identity, affiliation, or content"
+    },
+    "com.atproto.moderation.defs.reasonOther": {
+      "main": "Other: reports not falling under another report category"
+    },
+    "com.atproto.moderation.defs.reasonRude": {
+      "main": "Rude, harassing, explicit, or otherwise unwelcoming behavior"
+    },
+    "com.atproto.moderation.defs.reasonSexual": {
+      "main": "Unwanted or mislabeled sexual content"
+    },
+    "com.atproto.moderation.defs.reasonSpam": {
+      "main": "Spam: frequent unwanted promotion, replies, mentions"
+    },
+    "com.atproto.moderation.defs.reasonViolation": {
+      "main": "Direct violation of server rules, laws, terms of service"
+    },
+    "com.atproto.moderation.defs.subjectType": {
+      "main": "Tag describing a type of subject that might be reported."
+    },
+    "com.atproto.repo.applyWrites": {
+      "main": "Apply a batch transaction of repository creates, updates, and deletes. Requires auth, implemented by PDS.",
+      "properties": {
+        "repo": "The handle or DID of the repo (aka, current account).",
+        "validate": "Can be set to 'false' to skip Lexicon schema validation of record data across all operations, 'true' to require it, or leave unset to validate only for known Lexicons.",
+        "swapCommit": "If provided, the entire operation will fail if the current repo commit CID does not match this value. Used to prevent conflicting repo mutations."
+      }
+    },
+    "com.atproto.repo.applyWrites.create": {
+      "main": "Operation which creates a new record.",
+      "properties": {
+        "rkey": "NOTE: maxLength is redundant with record-key format. Keeping it temporarily to ensure backwards compatibility."
+      }
+    },
+    "com.atproto.repo.applyWrites.delete": {
+      "main": "Operation which deletes an existing record."
+    },
+    "com.atproto.repo.applyWrites.update": {
+      "main": "Operation which updates an existing record."
+    },
+    "com.atproto.repo.createRecord": {
+      "main": "Create a single new repository record. Requires auth, implemented by PDS.",
+      "properties": {
+        "repo": "The handle or DID of the repo (aka, current account).",
+        "collection": "The NSID of the record collection.",
+        "rkey": "The Record Key.",
+        "validate": "Can be set to 'false' to skip Lexicon schema validation of record data, 'true' to require it, or leave unset to validate only for known Lexicons.",
+        "record": "The record itself. Must contain a $type field.",
+        "swapCommit": "Compare and swap with the previous commit by CID."
+      }
+    },
+    "com.atproto.repo.deleteRecord": {
+      "main": "Delete a repository record, or ensure it doesn't exist. Requires auth, implemented by PDS.",
+      "properties": {
+        "repo": "The handle or DID of the repo (aka, current account).",
+        "collection": "The NSID of the record collection.",
+        "rkey": "The Record Key.",
+        "swapRecord": "Compare and swap with the previous record by CID.",
+        "swapCommit": "Compare and swap with the previous commit by CID."
+      }
+    },
+    "com.atproto.repo.describeRepo": {
+      "main": "Get information about an account and repository, including the list of collections. Does not require auth.",
+      "parameters": {
+        "repo": "The handle or DID of the repo."
+      },
+      "properties": {
+        "didDoc": "The complete DID document for this account.",
+        "collections": "List of all the collections (NSIDs) for which this repo contains at least one record.",
+        "handleIsCorrect": "Indicates if handle is currently valid (resolves bi-directionally)"
+      }
+    },
+    "com.atproto.repo.getRecord": {
+      "main": "Get a single record from a repository. Does not require auth.",
+      "parameters": {
+        "repo": "The handle or DID of the repo.",
+        "collection": "The NSID of the record collection.",
+        "rkey": "The Record Key.",
+        "cid": "The CID of the version of the record. If not specified, then return the most recent version."
+      }
+    },
+    "com.atproto.repo.importRepo": {
+      "main": "Import a repo in the form of a CAR file. Requires Content-Length HTTP header to be set."
+    },
+    "com.atproto.repo.listMissingBlobs": {
+      "main": "Returns a list of missing blobs for the requesting account. Intended to be used in the account migration flow."
+    },
+    "com.atproto.repo.listRecords": {
+      "main": "List a range of records in a repository, matching a specific collection. Does not require auth.",
+      "parameters": {
+        "repo": "The handle or DID of the repo.",
+        "collection": "The NSID of the record type.",
+        "limit": "The number of records to return.",
+        "reverse": "Flag to reverse the order of the returned records."
+      }
+    },
+    "com.atproto.repo.putRecord": {
+      "main": "Write a repository record, creating or updating it as needed. Requires auth, implemented by PDS.",
+      "properties": {
+        "repo": "The handle or DID of the repo (aka, current account).",
+        "collection": "The NSID of the record collection.",
+        "rkey": "The Record Key.",
+        "validate": "Can be set to 'false' to skip Lexicon schema validation of record data, 'true' to require it, or leave unset to validate only for known Lexicons.",
+        "record": "The record to write.",
+        "swapRecord": "Compare and swap with the previous record by CID. WARNING: nullable and optional field; may cause problems with golang implementation",
+        "swapCommit": "Compare and swap with the previous commit by CID."
+      }
+    },
+    "com.atproto.repo.uploadBlob": {
+      "main": "Upload a new blob, to be referenced from a repository record. The blob will be deleted if it is not referenced within a time window (eg, minutes). Blob restrictions (mimetype, size, etc) are enforced when the reference is created. Requires auth, implemented by PDS."
+    },
+    "com.atproto.server.activateAccount": {
+      "main": "Activates a currently deactivated account. Used to finalize account migration after the account's repo is imported and identity is setup."
+    },
+    "com.atproto.server.checkAccountStatus": {
+      "main": "Returns the status of an account, especially as pertaining to import or recovery. Can be called many times over the course of an account migration. Requires auth and can only be called pertaining to oneself."
+    },
+    "com.atproto.server.confirmEmail": {
+      "main": "Confirm an email using a token from com.atproto.server.requestEmailConfirmation."
+    },
+    "com.atproto.server.createAccount": {
+      "main": "Create an account. Implemented by PDS.",
+      "properties": {
+        "handle": "Requested handle for the account.",
+        "did": "Pre-existing atproto DID, being imported to a new account.",
+        "password": "Initial account password. May need to meet instance-specific password strength requirements.",
+        "recoveryKey": "DID PLC rotation key (aka, recovery key) to be included in PLC creation operation.",
+        "plcOp": "A signed DID PLC operation to be submitted as part of importing an existing account to this instance. NOTE: this optional field may be updated when full account migration is implemented."
+      }
+    },
+    "com.atproto.server.createAppPassword": {
+      "main": "Create an App Password.",
+      "properties": {
+        "name": "A short name for the App Password, to help distinguish them.",
+        "privileged": "If an app password has 'privileged' access to possibly sensitive account state. Meant for use with trusted clients."
+      }
+    },
+    "com.atproto.server.createInviteCode": {
+      "main": "Create an invite code."
+    },
+    "com.atproto.server.createInviteCodes": {
+      "main": "Create invite codes."
+    },
+    "com.atproto.server.createSession": {
+      "main": "Create an authentication session.",
+      "properties": {
+        "identifier": "Handle or other identifier supported by the server for the authenticating user.",
+        "allowTakendown": "When true, instead of throwing error for takendown accounts, a valid response with a narrow scoped token will be returned"
+      }
+    },
+    "com.atproto.server.deactivateAccount": {
+      "main": "Deactivates a currently active account. Stops serving of repo, and future writes to repo until reactivated. Used to finalize account migration with the old host after the account has been activated on the new host.",
+      "properties": {
+        "deleteAfter": "A recommendation to server as to how long they should hold onto the deactivated account before deleting."
+      }
+    },
+    "com.atproto.server.deleteAccount": {
+      "main": "Delete an actor's account with a token and password. Can only be called after requesting a deletion token. Requires auth."
+    },
+    "com.atproto.server.deleteSession": {
+      "main": "Delete the current session. Requires auth."
+    },
+    "com.atproto.server.describeServer": {
+      "main": "Describes the server's account creation requirements and capabilities. Implemented by PDS.",
+      "properties": {
+        "inviteCodeRequired": "If true, an invite code must be supplied to create an account on this instance.",
+        "phoneVerificationRequired": "If true, a phone verification token must be supplied to create an account on this instance.",
+        "availableUserDomains": "List of domain suffixes that can be used in account handles.",
+        "links": "URLs of service policy documents.",
+        "contact": "Contact information"
+      }
+    },
+    "com.atproto.server.getAccountInviteCodes": {
+      "main": "Get all invite codes for the current account. Requires auth.",
+      "parameters": {
+        "createAvailable": "Controls whether any new 'earned' but not 'created' invites should be created."
+      }
+    },
+    "com.atproto.server.getServiceAuth": {
+      "main": "Get a signed token on behalf of the requesting DID for the requested service.",
+      "parameters": {
+        "aud": "The DID of the service that the token will be used to authenticate with",
+        "exp": "The time in Unix Epoch seconds that the JWT expires. Defaults to 60 seconds in the future. The service may enforce certain time bounds on tokens depending on the requested scope.",
+        "lxm": "Lexicon (XRPC) method to bind the requested token to"
+      }
+    },
+    "com.atproto.server.getSession": {
+      "main": "Get information about the current auth session. Requires auth.",
+      "properties": {
+        "status": "If active=false, this optional field indicates a possible reason for why the account is not active. If active=false and no status is supplied, then the host makes no claim for why the repository is no longer being hosted."
+      }
+    },
+    "com.atproto.server.listAppPasswords": {
+      "main": "List all App Passwords."
+    },
+    "com.atproto.server.refreshSession": {
+      "main": "Refresh an authentication session. Requires auth using the 'refreshJwt' (not the 'accessJwt').",
+      "properties": {
+        "status": "Hosting status of the account. If not specified, then assume 'active'."
+      }
+    },
+    "com.atproto.server.requestAccountDelete": {
+      "main": "Initiate a user account deletion via email."
+    },
+    "com.atproto.server.requestEmailConfirmation": {
+      "main": "Request an email with a code to confirm ownership of email."
+    },
+    "com.atproto.server.requestEmailUpdate": {
+      "main": "Request a token in order to update email."
+    },
+    "com.atproto.server.requestPasswordReset": {
+      "main": "Initiate a user account password reset via email."
+    },
+    "com.atproto.server.reserveSigningKey": {
+      "main": "Reserve a repo signing key, for use with account creation. Necessary so that a DID PLC update operation can be constructed during an account migraiton. Public and does not require auth; implemented by PDS. NOTE: this endpoint may change when full account migration is implemented.",
+      "properties": {
+        "did": "The DID to reserve a key for."
+      }
+    },
+    "com.atproto.server.resetPassword": {
+      "main": "Reset a user account password using a token."
+    },
+    "com.atproto.server.revokeAppPassword": {
+      "main": "Revoke an App Password by name."
+    },
+    "com.atproto.server.updateEmail": {
+      "main": "Update an account's email.",
+      "properties": {
+        "token": "Requires a token from com.atproto.sever.requestEmailUpdate if the account's email has been confirmed."
+      }
+    },
+    "com.atproto.sync.getBlob": {
+      "main": "Get a blob associated with a given account. Returns the full blob as originally uploaded. Does not require auth; implemented by PDS.",
+      "parameters": {
+        "did": "The DID of the account.",
+        "cid": "The CID of the blob to fetch"
+      }
+    },
+    "com.atproto.sync.getBlocks": {
+      "main": "Get data blocks from a given repo, by CID. For example, intermediate MST nodes, or records. Does not require auth; implemented by PDS.",
+      "parameters": {
+        "did": "The DID of the repo."
+      }
+    },
+    "com.atproto.sync.getHostStatus": {
+      "main": "Returns information about a specified upstream host, as consumed by the server. Implemented by relays.",
+      "parameters": {
+        "hostname": "Hostname of the host (eg, PDS or relay) being queried."
+      },
+      "properties": {
+        "seq": "Recent repo stream event sequence number. May be delayed from actual stream processing (eg, persisted cursor not in-memory cursor).",
+        "accountCount": "Number of accounts on the server which are associated with the upstream host. Note that the upstream may actually have more accounts."
+      }
+    },
+    "com.atproto.sync.getLatestCommit": {
+      "main": "Get the current commit CID & revision of the specified repo. Does not require auth.",
+      "parameters": {
+        "did": "The DID of the repo."
+      }
+    },
+    "com.atproto.sync.getRecord": {
+      "main": "Get data blocks needed to prove the existence or non-existence of record in the current version of repo. Does not require auth.",
+      "parameters": {
+        "did": "The DID of the repo.",
+        "rkey": "Record Key"
+      }
+    },
+    "com.atproto.sync.getRepo": {
+      "main": "Download a repository export as CAR file. Optionally only a 'diff' since a previous revision. Does not require auth; implemented by PDS.",
+      "parameters": {
+        "did": "The DID of the repo.",
+        "since": "The revision ('rev') of the repo to create a diff from."
+      }
+    },
+    "com.atproto.sync.getRepoStatus": {
+      "main": "Get the hosting status for a repository, on this server. Expected to be implemented by PDS and Relay.",
+      "parameters": {
+        "did": "The DID of the repo."
+      },
+      "properties": {
+        "status": "If active=false, this optional field indicates a possible reason for why the account is not active. If active=false and no status is supplied, then the host makes no claim for why the repository is no longer being hosted.",
+        "rev": "Optional field, the current rev of the repo, if active=true"
+      }
+    },
+    "com.atproto.sync.listBlobs": {
+      "main": "List blob CIDs for an account, since some repo revision. Does not require auth; implemented by PDS.",
+      "parameters": {
+        "did": "The DID of the repo.",
+        "since": "Optional revision of the repo to list blobs since."
+      }
+    },
+    "com.atproto.sync.listHosts": {
+      "main": "Enumerates upstream hosts (eg, PDS or relay instances) that this service consumes from. Implemented by relays.",
+      "properties": {
+        "hosts": "Sort order is not formally specified. Recommended order is by time host was first seen by the server, with oldest first."
+      }
+    },
+    "com.atproto.sync.listHosts.host": {
+      "properties": {
+        "hostname": "hostname of server; not a URL (no scheme)",
+        "seq": "Recent repo stream event sequence number. May be delayed from actual stream processing (eg, persisted cursor not in-memory cursor)."
+      }
+    },
+    "com.atproto.sync.listRepos": {
+      "main": "Enumerates all the DID, rev, and commit CID for all repos hosted by this service. Does not require auth; implemented by PDS and Relay."
+    },
+    "com.atproto.sync.listRepos.repo": {
+      "properties": {
+        "head": "Current repo commit CID",
+        "status": "If active=false, this optional field indicates a possible reason for why the account is not active. If active=false and no status is supplied, then the host makes no claim for why the repository is no longer being hosted."
+      }
+    },
+    "com.atproto.sync.listReposByCollection": {
+      "main": "Enumerates all the DIDs which have records with the given collection NSID.",
+      "parameters": {
+        "limit": "Maximum size of response set. Recommend setting a large maximum (1000+) when enumerating large DID lists."
+      }
+    },
+    "com.atproto.sync.notifyOfUpdate": {
+      "main": "Notify a crawling service of a recent update, and that crawling should resume. Intended use is after a gap between repo stream events caused the crawling service to disconnect. Does not require auth; implemented by Relay. DEPRECATED: just use com.atproto.sync.requestCrawl",
+      "properties": {
+        "hostname": "Hostname of the current service (usually a PDS) that is notifying of update."
+      }
+    },
+    "com.atproto.sync.requestCrawl": {
+      "main": "Request a service to persistently crawl hosted repos. Expected use is new PDS instances declaring their existence to Relays. Does not require auth.",
+      "properties": {
+        "hostname": "Hostname of the current service (eg, PDS) that is requesting to be crawled."
+      }
+    },
+    "com.atproto.sync.subscribeRepos": {
+      "main": "Repository event stream, aka Firehose endpoint. Outputs repo commits with diff data, and identity update events, for all repositories on the current server. See the atproto specifications for details around stream sequencing, repo versioning, CAR diff format, and more. Public and does not require auth; implemented by PDS and Relay.",
+      "parameters": {
+        "cursor": "The last known event seq number to backfill from."
+      }
+    },
+    "com.atproto.sync.subscribeRepos.account": {
+      "main": "Represents a change to an account's status on a host (eg, PDS or Relay). The semantics of this event are that the status is at the host which emitted the event, not necessarily that at the currently active PDS. Eg, a Relay takedown would emit a takedown with active=false, even if the PDS is still active.",
+      "properties": {
+        "active": "Indicates that the account has a repository which can be fetched from the host that emitted this event.",
+        "status": "If active=false, this optional field indicates a reason for why the account is not active."
+      }
+    },
+    "com.atproto.sync.subscribeRepos.commit": {
+      "main": "Represents an update of repository state. Note that empty commits are allowed, which include no repo data changes, but an update to rev and signature.",
+      "properties": {
+        "seq": "The stream sequence number of this message.",
+        "repo": "The repo this event comes from. Note that all other message types name this field 'did'.",
+        "commit": "Repo commit object CID.",
+        "rev": "The rev of the emitted commit. Note that this information is also in the commit object included in blocks, unless this is a tooBig event.",
+        "since": "The rev of the last emitted commit from this repo (if any).",
+        "blocks": "CAR file containing relevant blocks, as a diff since the previous repo state. The commit must be included as a block, and the commit block CID must be the first entry in the CAR header 'roots' list.",
+        "prevData": "The root CID of the MST tree for the previous commit from this repo (indicated by the 'since' revision field in this message). Corresponds to the 'data' field in the repo commit object. NOTE: this field is effectively required for the 'inductive' version of firehose.",
+        "time": "Timestamp of when this message was originally broadcast."
+      }
+    },
+    "com.atproto.sync.subscribeRepos.identity": {
+      "main": "Represents a change to an account's identity. Could be an updated handle, signing key, or pds hosting endpoint. Serves as a prod to all downstream services to refresh their identity cache.",
+      "properties": {
+        "handle": "The current handle for the account, or 'handle.invalid' if validation fails. This field is optional, might have been validated or passed-through from an upstream source. Semantics and behaviors for PDS vs Relay may evolve in the future; see atproto specs for more details."
+      }
+    },
+    "com.atproto.sync.subscribeRepos.repoOp": {
+      "main": "A repo operation, ie a mutation of a single record.",
+      "properties": {
+        "cid": "For creates and updates, the new record CID. For deletions, null.",
+        "prev": "For updates and deletes, the previous record CID (required for inductive firehose). For creations, field should not be defined."
+      }
+    },
+    "com.atproto.sync.subscribeRepos.sync": {
+      "main": "Updates the repo to a new state, without necessarily including that state on the firehose. Used to recover from broken commit streams, data loss incidents, or in situations where upstream host does not know recent state of the repository.",
+      "properties": {
+        "seq": "The stream sequence number of this message.",
+        "did": "The account this repo event corresponds to. Must match that in the commit object.",
+        "blocks": "CAR file containing the commit, as a block. The CAR header must include the commit block CID as the first 'root'.",
+        "rev": "The rev of the commit. This value must match that in the commit object.",
+        "time": "Timestamp of when this message was originally broadcast."
+      }
+    },
+    "tools.ozone.communication.createTemplate": {
+      "main": "Administrative action to create a new, re-usable communication (email for now) template.",
+      "properties": {
+        "name": "Name of the template.",
+        "contentMarkdown": "Content of the template, markdown supported, can contain variable placeholders.",
+        "subject": "Subject of the message, used in emails.",
+        "lang": "Message language.",
+        "createdBy": "DID of the user who is creating the template."
+      }
+    },
+    "tools.ozone.communication.defs.templateView": {
+      "properties": {
+        "name": "Name of the template.",
+        "subject": "Content of the template, can contain markdown and variable placeholders.",
+        "contentMarkdown": "Subject of the message, used in emails.",
+        "lang": "Message language.",
+        "lastUpdatedBy": "DID of the user who last updated the template."
+      }
+    },
+    "tools.ozone.communication.deleteTemplate": {
+      "main": "Delete a communication template."
+    },
+    "tools.ozone.communication.listTemplates": {
+      "main": "Get list of all communication templates."
+    },
+    "tools.ozone.communication.updateTemplate": {
+      "main": "Administrative action to update an existing communication template. Allows passing partial fields to patch specific fields only.",
+      "properties": {
+        "id": "ID of the template to be updated.",
+        "name": "Name of the template.",
+        "lang": "Message language.",
+        "contentMarkdown": "Content of the template, markdown supported, can contain variable placeholders.",
+        "subject": "Subject of the message, used in emails.",
+        "updatedBy": "DID of the user who is updating the template."
+      }
+    },
+    "tools.ozone.hosting.getAccountHistory": {
+      "main": "Get account history, e.g. log of updated email addresses or other identity information."
+    },
+    "tools.ozone.moderation.defs.accountEvent": {
+      "main": "Logs account status related events on a repo subject. Normally captured by automod from the firehose and emitted to ozone for historical tracking.",
+      "properties": {
+        "active": "Indicates that the account has a repository which can be fetched from the host that emitted this event."
+      }
+    },
+    "tools.ozone.moderation.defs.accountStats": {
+      "main": "Statistics about a particular account subject",
+      "properties": {
+        "reportCount": "Total number of reports on the account",
+        "appealCount": "Total number of appeals against a moderation action on the account",
+        "suspendCount": "Number of times the account was suspended",
+        "escalateCount": "Number of times the account was escalated",
+        "takedownCount": "Number of times the account was taken down"
+      }
+    },
+    "tools.ozone.moderation.defs.identityEvent": {
+      "main": "Logs identity related events on a repo subject. Normally captured by automod from the firehose and emitted to ozone for historical tracking."
+    },
+    "tools.ozone.moderation.defs.modEventAcknowledge": {
+      "properties": {
+        "acknowledgeAccountSubjects": "If true, all other reports on content authored by this account will be resolved (acknowledged)."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventComment": {
+      "main": "Add a comment to a subject. An empty comment will clear any previously set sticky comment.",
+      "properties": {
+        "sticky": "Make the comment persistent on the subject"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventDivert": {
+      "main": "Divert a record's blobs to a 3rd party service for further scanning/tagging"
+    },
+    "tools.ozone.moderation.defs.modEventEmail": {
+      "main": "Keep a log of outgoing email to a user",
+      "properties": {
+        "subjectLine": "The subject line of the email sent to the user.",
+        "content": "The content of the email sent to the user.",
+        "comment": "Additional comment about the outgoing comm."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventLabel": {
+      "main": "Apply/Negate labels on a subject",
+      "properties": {
+        "durationInHours": "Indicates how long the label will remain on the subject. Only applies on labels that are being added."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventMute": {
+      "main": "Mute incoming reports on a subject",
+      "properties": {
+        "durationInHours": "Indicates how long the subject should remain muted."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventMuteReporter": {
+      "main": "Mute incoming reports from an account",
+      "properties": {
+        "durationInHours": "Indicates how long the account should remain muted. Falsy value here means a permanent mute."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventPriorityScore": {
+      "main": "Set priority score of the subject. Higher score means higher priority."
+    },
+    "tools.ozone.moderation.defs.modEventReport": {
+      "main": "Report a subject",
+      "properties": {
+        "isReporterMuted": "Set to true if the reporter was muted from reporting at the time of the event. These reports won't impact the reviewState of the subject."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventResolveAppeal": {
+      "main": "Resolve appeal on a subject",
+      "properties": {
+        "comment": "Describe resolution."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventReverseTakedown": {
+      "main": "Revert take down action on a subject",
+      "properties": {
+        "comment": "Describe reasoning behind the reversal."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventTag": {
+      "main": "Add/Remove a tag on a subject",
+      "properties": {
+        "add": "Tags to be added to the subject. If already exists, won't be duplicated.",
+        "remove": "Tags to be removed to the subject. Ignores a tag If it doesn't exist, won't be duplicated.",
+        "comment": "Additional comment about added/removed tags."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventTakedown": {
+      "main": "Take down a subject permanently or temporarily",
+      "properties": {
+        "durationInHours": "Indicates how long the takedown should be in effect before automatically expiring.",
+        "acknowledgeAccountSubjects": "If true, all other reports on content authored by this account will be resolved (acknowledged).",
+        "policies": "Names/Keywords of the policies that drove the decision."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventUnmute": {
+      "main": "Unmute action on a subject",
+      "properties": {
+        "comment": "Describe reasoning behind the reversal."
+      }
+    },
+    "tools.ozone.moderation.defs.modEventUnmuteReporter": {
+      "main": "Unmute incoming reports from an account",
+      "properties": {
+        "comment": "Describe reasoning behind the reversal."
+      }
+    },
+    "tools.ozone.moderation.defs.recordEvent": {
+      "main": "Logs lifecycle event on a record subject. Normally captured by automod from the firehose and emitted to ozone for historical tracking."
+    },
+    "tools.ozone.moderation.defs.recordsStats": {
+      "main": "Statistics about a set of record subject items",
+      "properties": {
+        "totalReports": "Cumulative sum of the number of reports on the items in the set",
+        "reportedCount": "Number of items that were reported at least once",
+        "escalatedCount": "Number of items that were escalated at least once",
+        "appealedCount": "Number of items that were appealed at least once",
+        "subjectCount": "Total number of item in the set",
+        "pendingCount": "Number of item currently in \"reviewOpen\" or \"reviewEscalated\" state",
+        "processedCount": "Number of item currently in \"reviewNone\" or \"reviewClosed\" state",
+        "takendownCount": "Number of item currently taken down"
+      }
+    },
+    "tools.ozone.moderation.defs.reporterStats": {
+      "properties": {
+        "accountReportCount": "The total number of reports made by the user on accounts.",
+        "recordReportCount": "The total number of reports made by the user on records.",
+        "reportedAccountCount": "The total number of accounts reported by the user.",
+        "reportedRecordCount": "The total number of records reported by the user.",
+        "takendownAccountCount": "The total number of accounts taken down as a result of the user's reports.",
+        "takendownRecordCount": "The total number of records taken down as a result of the user's reports.",
+        "labeledAccountCount": "The total number of accounts labeled as a result of the user's reports.",
+        "labeledRecordCount": "The total number of records labeled as a result of the user's reports."
+      }
+    },
+    "tools.ozone.moderation.defs.reviewClosed": {
+      "main": "Moderator review status of a subject: Closed. Indicates that the subject was already reviewed and resolved by a moderator"
+    },
+    "tools.ozone.moderation.defs.reviewEscalated": {
+      "main": "Moderator review status of a subject: Escalated. Indicates that the subject was escalated for review by a moderator"
+    },
+    "tools.ozone.moderation.defs.reviewNone": {
+      "main": "Moderator review status of a subject: Unnecessary. Indicates that the subject does not need a review at the moment but there is probably some moderation related metadata available for it"
+    },
+    "tools.ozone.moderation.defs.reviewOpen": {
+      "main": "Moderator review status of a subject: Open. Indicates that the subject needs to be reviewed by a moderator"
+    },
+    "tools.ozone.moderation.defs.subjectStatusView": {
+      "properties": {
+        "updatedAt": "Timestamp referencing when the last update was made to the moderation status of the subject",
+        "createdAt": "Timestamp referencing the first moderation status impacting event was emitted on the subject",
+        "comment": "Sticky comment on the subject.",
+        "priorityScore": "Numeric value representing the level of priority. Higher score means higher priority.",
+        "lastAppealedAt": "Timestamp referencing when the author of the subject appealed a moderation action",
+        "appealed": "True indicates that the a previously taken moderator action was appealed against, by the author of the content. False indicates last appeal was resolved by moderators.",
+        "accountStats": "Statistics related to the account subject",
+        "recordsStats": "Statistics related to the record subjects authored by the subject's account"
+      }
+    },
+    "tools.ozone.moderation.defs.subjectView": {
+      "main": "Detailed view of a subject. For record subjects, the author's repo and profile will be returned."
+    },
+    "tools.ozone.moderation.emitEvent": {
+      "main": "Take a moderation action on an actor."
+    },
+    "tools.ozone.moderation.getEvent": {
+      "main": "Get details about a moderation event."
+    },
+    "tools.ozone.moderation.getRecord": {
+      "main": "Get details about a record."
+    },
+    "tools.ozone.moderation.getRecords": {
+      "main": "Get details about some records."
+    },
+    "tools.ozone.moderation.getRepo": {
+      "main": "Get details about a repository."
+    },
+    "tools.ozone.moderation.getReporterStats": {
+      "main": "Get reporter stats for a list of users."
+    },
+    "tools.ozone.moderation.getRepos": {
+      "main": "Get details about some repositories."
+    },
+    "tools.ozone.moderation.getSubjects": {
+      "main": "Get details about subjects."
+    },
+    "tools.ozone.moderation.queryEvents": {
+      "main": "List moderation events related to a subject.",
+      "parameters": {
+        "types": "The types of events (fully qualified string in the format of tools.ozone.moderation.defs#modEvent<name>) to filter by. If not specified, all events are returned.",
+        "sortDirection": "Sort direction for the events. Defaults to descending order of created at timestamp.",
+        "createdAfter": "Retrieve events created after a given timestamp",
+        "createdBefore": "Retrieve events created before a given timestamp",
+        "collections": "If specified, only events where the subject belongs to the given collections will be returned. When subjectType is set to 'account', this will be ignored.",
+        "subjectType": "If specified, only events where the subject is of the given type (account or record) will be returned. When this is set to 'account' the 'collections' parameter will be ignored. When includeAllUserRecords or subject is set, this will be ignored.",
+        "includeAllUserRecords": "If true, events on all record types (posts, lists, profile etc.) or records from given 'collections' param, owned by the did are returned.",
+        "hasComment": "If true, only events with comments are returned",
+        "comment": "If specified, only events with comments containing the keyword are returned. Apply || separator to use multiple keywords and match using OR condition.",
+        "addedLabels": "If specified, only events where all of these labels were added are returned",
+        "removedLabels": "If specified, only events where all of these labels were removed are returned",
+        "addedTags": "If specified, only events where all of these tags were added are returned",
+        "removedTags": "If specified, only events where all of these tags were removed are returned"
+      }
+    },
+    "tools.ozone.moderation.queryStatuses": {
+      "main": "View moderation statuses of subjects (record or repo).",
+      "parameters": {
+        "queueCount": "Number of queues being used by moderators. Subjects will be split among all queues.",
+        "queueIndex": "Index of the queue to fetch subjects from. Works only when queueCount value is specified.",
+        "queueSeed": "A seeder to shuffle/balance the queue items.",
+        "includeAllUserRecords": "All subjects, or subjects from given 'collections' param, belonging to the account specified in the 'subject' param will be returned.",
+        "subject": "The subject to get the status for.",
+        "comment": "Search subjects by keyword from comments",
+        "reportedAfter": "Search subjects reported after a given timestamp",
+        "reportedBefore": "Search subjects reported before a given timestamp",
+        "reviewedAfter": "Search subjects reviewed after a given timestamp",
+        "hostingDeletedAfter": "Search subjects where the associated record/account was deleted after a given timestamp",
+        "hostingDeletedBefore": "Search subjects where the associated record/account was deleted before a given timestamp",
+        "hostingUpdatedAfter": "Search subjects where the associated record/account was updated after a given timestamp",
+        "hostingUpdatedBefore": "Search subjects where the associated record/account was updated before a given timestamp",
+        "hostingStatuses": "Search subjects by the status of the associated record/account",
+        "reviewedBefore": "Search subjects reviewed before a given timestamp",
+        "includeMuted": "By default, we don't include muted subjects in the results. Set this to true to include them.",
+        "onlyMuted": "When set to true, only muted subjects and reporters will be returned.",
+        "reviewState": "Specify when fetching subjects in a certain state",
+        "lastReviewedBy": "Get all subject statuses that were reviewed by a specific moderator",
+        "takendown": "Get subjects that were taken down",
+        "appealed": "Get subjects in unresolved appealed status",
+        "collections": "If specified, subjects belonging to the given collections will be returned. When subjectType is set to 'account', this will be ignored.",
+        "subjectType": "If specified, subjects of the given type (account or record) will be returned. When this is set to 'account' the 'collections' parameter will be ignored. When includeAllUserRecords or subject is set, this will be ignored.",
+        "minAccountSuspendCount": "If specified, only subjects that belong to an account that has at least this many suspensions will be returned.",
+        "minReportedRecordsCount": "If specified, only subjects that belong to an account that has at least this many reported records will be returned.",
+        "minTakendownRecordsCount": "If specified, only subjects that belong to an account that has at least this many taken down records will be returned.",
+        "minPriorityScore": "If specified, only subjects that have priority score value above the given value will be returned."
+      }
+    },
+    "tools.ozone.moderation.searchRepos": {
+      "main": "Find repositories based on a search term."
+    },
+    "tools.ozone.server.getConfig": {
+      "main": "Get details about ozone's server configuration.",
+      "properties": {
+        "verifierDid": "The did of the verifier used for verification."
+      }
+    },
+    "tools.ozone.set.addValues": {
+      "main": "Add values to a specific set. Attempting to add values to a set that does not exist will result in an error.",
+      "properties": {
+        "name": "Name of the set to add values to",
+        "values": "Array of string values to add to the set"
+      }
+    },
+    "tools.ozone.set.deleteSet": {
+      "main": "Delete an entire set. Attempting to delete a set that does not exist will result in an error.",
+      "properties": {
+        "name": "Name of the set to delete"
+      }
+    },
+    "tools.ozone.set.deleteValues": {
+      "main": "Delete values from a specific set. Attempting to delete values that are not in the set will not result in an error",
+      "properties": {
+        "name": "Name of the set to delete values from",
+        "values": "Array of string values to delete from the set"
+      }
+    },
+    "tools.ozone.set.getValues": {
+      "main": "Get a specific set and its values"
+    },
+    "tools.ozone.set.querySets": {
+      "main": "Query available sets",
+      "parameters": {
+        "sortDirection": "Defaults to ascending order of name field."
+      }
+    },
+    "tools.ozone.set.upsertSet": {
+      "main": "Create or update set metadata"
+    },
+    "tools.ozone.setting.listOptions": {
+      "main": "List settings with optional filtering",
+      "parameters": {
+        "prefix": "Filter keys by prefix",
+        "keys": "Filter for only the specified keys. Ignored if prefix is provided"
+      }
+    },
+    "tools.ozone.setting.removeOptions": {
+      "main": "Delete settings by key"
+    },
+    "tools.ozone.setting.upsertOption": {
+      "main": "Create or update setting option"
+    },
+    "tools.ozone.signature.findCorrelation": {
+      "main": "Find all correlated threat signatures between 2 or more accounts."
+    },
+    "tools.ozone.signature.findRelatedAccounts": {
+      "main": "Get accounts that share some matching threat signatures with the root account."
+    },
+    "tools.ozone.signature.searchAccounts": {
+      "main": "Search for accounts that match one or more threat signature values."
+    },
+    "tools.ozone.team.addMember": {
+      "main": "Add a member to the ozone team. Requires admin role."
+    },
+    "tools.ozone.team.defs.roleAdmin": {
+      "main": "Admin role. Highest level of access, can perform all actions."
+    },
+    "tools.ozone.team.defs.roleModerator": {
+      "main": "Moderator role. Can perform most actions."
+    },
+    "tools.ozone.team.defs.roleTriage": {
+      "main": "Triage role. Mostly intended for monitoring and escalating issues."
+    },
+    "tools.ozone.team.defs.roleVerifier": {
+      "main": "Verifier role. Only allowed to issue verifications."
+    },
+    "tools.ozone.team.deleteMember": {
+      "main": "Delete a member from ozone team. Requires admin role."
+    },
+    "tools.ozone.team.listMembers": {
+      "main": "List all members with access to the ozone service."
+    },
+    "tools.ozone.team.updateMember": {
+      "main": "Update a member in the ozone service. Requires admin role."
+    },
+    "tools.ozone.verification.defs.verificationView": {
+      "main": "Verification data for the associated subject.",
+      "properties": {
+        "issuer": "The user who issued this verification.",
+        "uri": "The AT-URI of the verification record.",
+        "subject": "The subject of the verification.",
+        "handle": "Handle of the subject the verification applies to at the moment of verifying, which might not be the same at the time of viewing. The verification is only valid if the current handle matches the one at the time of verifying.",
+        "displayName": "Display name of the subject the verification applies to at the moment of verifying, which might not be the same at the time of viewing. The verification is only valid if the current displayName matches the one at the time of verifying.",
+        "createdAt": "Timestamp when the verification was created.",
+        "revokeReason": "Describes the reason for revocation, also indicating that the verification is no longer valid.",
+        "revokedAt": "Timestamp when the verification was revoked.",
+        "revokedBy": "The user who revoked this verification."
+      }
+    },
+    "tools.ozone.verification.grantVerifications": {
+      "main": "Grant verifications to multiple subjects. Allows batch processing of up to 100 verifications at once.",
+      "properties": {
+        "verifications": "Array of verification requests to process"
+      }
+    },
+    "tools.ozone.verification.grantVerifications.grantError": {
+      "main": "Error object for failed verifications.",
+      "properties": {
+        "error": "Error message describing the reason for failure.",
+        "subject": "The did of the subject being verified"
+      }
+    },
+    "tools.ozone.verification.grantVerifications.verificationInput": {
+      "properties": {
+        "subject": "The did of the subject being verified",
+        "handle": "Handle of the subject the verification applies to at the moment of verifying.",
+        "displayName": "Display name of the subject the verification applies to at the moment of verifying.",
+        "createdAt": "Timestamp for verification record. Defaults to current time when not specified."
+      }
+    },
+    "tools.ozone.verification.listVerifications": {
+      "main": "List verifications",
+      "parameters": {
+        "cursor": "Pagination cursor",
+        "limit": "Maximum number of results to return",
+        "createdAfter": "Filter to verifications created after this timestamp",
+        "createdBefore": "Filter to verifications created before this timestamp",
+        "issuers": "Filter to verifications from specific issuers",
+        "subjects": "Filter to specific verified DIDs",
+        "sortDirection": "Sort direction for creation date",
+        "isRevoked": "Filter to verifications that are revoked or not. By default, includes both."
+      }
+    },
+    "tools.ozone.verification.revokeVerifications": {
+      "main": "Revoke previously granted verifications in batches of up to 100.",
+      "properties": {
+        "uris": "Array of verification record uris to revoke",
+        "revokeReason": "Reason for revoking the verification. This is optional and can be omitted if not needed."
+      }
+    },
+    "tools.ozone.verification.revokeVerifications.revokeError": {
+      "main": "Error object for failed revocations",
+      "properties": {
+        "uri": "The AT-URI of the verification record that failed to revoke.",
+        "error": "Description of the error that occurred during revocation."
+      }
+    }
+  }
+}

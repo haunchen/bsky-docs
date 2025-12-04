@@ -3,11 +3,13 @@ import type { OpenAPIV3_1 } from "openapi-types";
 
 import { convertObject, convertProperty } from "./object.ts";
 import { calculateTag, Endpoint } from "../utils.ts";
+import type { I18nContext } from "../i18n.ts";
 
 export async function convertProcedure(
   id: string,
   name: string,
   procedure: LexXrpcProcedure,
+  i18n?: I18nContext,
 ): Promise<OpenAPIV3_1.OperationObject<"POST"> | undefined> {
 
   const post = {
@@ -25,8 +27,8 @@ export async function convertProcedure(
       const schema = input.schema;
 
       mediaType.schema = schema.type === "object"
-        ? convertObject(id, name, schema)
-        : convertProperty(id, name, schema);
+        ? convertObject(id, name, schema, i18n)
+        : convertProperty(id, name, schema, undefined, i18n);
     }
 
     const requestBody: OpenAPIV3_1.RequestBodyObject = {
@@ -49,8 +51,8 @@ export async function convertProcedure(
       const schema = output.schema;
 
       mediaType.schema = schema.type === "object"
-        ? convertObject(id, name, schema)
-        : convertProperty(id, name, schema);
+        ? convertObject(id, name, schema, i18n)
+        : convertProperty(id, name, schema, undefined, i18n);
     }
 
     responses["200"] = {

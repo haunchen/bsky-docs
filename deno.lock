@@ -1,8 +1,9 @@
 {
-  "version": "3",
+  "version": "5",
   "remote": {
     "https://deno.land/std@0.204.0/assert/assert.ts": "9a97dad6d98c238938e7540736b826440ad8c1c1e54430ca4c4e623e585607ee",
     "https://deno.land/std@0.204.0/assert/assertion_error.ts": "4d0bde9b374dfbcbe8ac23f54f567b77024fb67dbb1906a852d67fe050d42f56",
+    "https://deno.land/std@0.204.0/flags/mod.ts": "0948466fc437f017f00c0b972a422b3dc3317a790bcf326429d23182977eaf9f",
     "https://deno.land/std@0.204.0/fs/_util.ts": "fbf57dcdc9f7bc8128d60301eece608246971a7836a3bb1e78da75314f08b978",
     "https://deno.land/std@0.204.0/fs/copy.ts": "ca19e4837965914471df38fbd61e16f9e8adfe89f9cffb0c83615c83ea3fc2bf",
     "https://deno.land/std@0.204.0/fs/empty_dir.ts": "0b4a2508232446eed232ad1243dd4b0f07ac503a281633ae1324d1528df70964",
@@ -96,7 +97,7 @@
         "npm:@docusaurus/preset-classic@^3.6.2",
         "npm:@docusaurus/tsconfig@^3.6.2",
         "npm:@docusaurus/types@^3.6.2",
-        "npm:@mdx-js/react@^3.0.0",
+        "npm:@mdx-js/react@3",
         "npm:@tippyjs/react@^4.2.5",
         "npm:clsx@^1.2.1",
         "npm:docusaurus-plugin-openapi-docs@4.2.0",
@@ -105,10 +106,10 @@
         "npm:jsx-runtime@^1.2.0",
         "npm:prettier@^3.1.0",
         "npm:prism-react-renderer@^2.1.0",
-        "npm:react-dom@^18.0.0",
+        "npm:react-dom@18",
         "npm:react-icons@^4.2.0",
         "npm:react-popper@^2.3.0",
-        "npm:react@^18.0.0",
+        "npm:react@18",
         "npm:tippy.js@^6.3.1",
         "npm:typescript-plugin-css-modules@^3.4.0",
         "npm:typescript@~5.2.2"

@@ -7,11 +7,13 @@ import {
   Endpoint,
   isEmptyObject,
 } from "../utils.ts";
+import type { I18nContext } from "../i18n.ts";
 
 export async function convertQuery(
   id: string,
   name: string,
   query: LexXrpcQuery,
+  i18n?: I18nContext,
 ): Promise<OpenAPIV3_1.OperationObject<"GET"> | undefined> {
 
   const get = {
@@ -26,20 +28,22 @@ export async function convertQuery(
     const required = new Set(query.parameters.required ?? []);
     const parameters = [] as OpenAPIV3_1.ParameterObject[];
 
-    for (const [name, property] of Object.entries(properties)) {
+    for (const [paramName, property] of Object.entries(properties)) {
       const containsDeprecated = property.description?.toLowerCase().includes('deprecated') ?? false;
       if (containsDeprecated) {
         continue;
       }
+      // 使用翻譯後的參數描述
+      const translatedDesc = i18n?.translate(id, "parameter", paramName, property.description) ?? property.description;
       const parameter: OpenAPIV3_1.ParameterObject = {
-        name,
+        name: paramName,
         in: "query",
-        ...(property.description && { description: property.description }),
-        required: required.has(name),
+        ...(translatedDesc && { description: translatedDesc }),
+        required: required.has(paramName),
         // @ts-ignore FIXME: We know this will never be an ArraySchemaObject
         // but TypeScript doesn't. Probably just gotta break out the inner parts
         // of convertProperty more.
-        schema: convertProperty(id, name, property),
+        schema: convertProperty(id, paramName, property, paramName, i18n),
       };
 
       parameters.push(parameter);
@@ -58,8 +62,8 @@ export async function convertQuery(
       const schema = output.schema;
 
       mediaType.schema = schema.type === "object"
-        ? convertObject(id, name, schema)
-        : convertProperty(id, name, schema);
+        ? convertObject(id, name, schema, i18n)
+        : convertProperty(id, name, schema, undefined, i18n);
     }
 
     responses["200"] = {
