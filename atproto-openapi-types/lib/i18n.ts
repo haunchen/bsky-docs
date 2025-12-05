@@ -28,6 +28,13 @@ interface PrefixTranslations {
   "app.bsky": string;
 }
 
+// Info 翻譯
+interface InfoTranslations {
+  title: string;
+  summary: string;
+  description: string;
+}
+
 // 完整翻譯檔結構
 export interface TranslationFile {
   meta: {
@@ -35,6 +42,7 @@ export interface TranslationFile {
     version: string;
     lastUpdated: string;
   };
+  info?: InfoTranslations;
   prefixes: PrefixTranslations;
   lexicons: Record<string, LexiconTranslation>;
 }
@@ -50,6 +58,7 @@ export interface I18nContext {
     fallback?: string
   ) => string | undefined;
   getPrefix: (lexiconId: string) => string;
+  getInfo: () => { title: string; summary: string; description: string };
 }
 
 // 英文前綴（預設值）
@@ -168,6 +177,13 @@ export function getTranslatedPrefix(
   return base;
 }
 
+// 英文 Info（預設值）
+const EN_INFO = {
+  title: "AT Protocol XRPC API",
+  summary: "Conversion of AT Protocol's lexicons to OpenAPI's schema format.",
+  description: "This section contains HTTP API reference docs for Bluesky and AT Protocol lexicons. Generate a bearer token to test API calls directly from the docs.",
+};
+
 /**
  * 建立 i18n 上下文
  */
@@ -185,5 +201,6 @@ export async function createI18nContext(locale: Locale): Promise<I18nContext> {
     ) => translate(translations, lexiconId, type, subKey, fallback),
     getPrefix: (lexiconId: string) =>
       getTranslatedPrefix(translations, lexiconId),
+    getInfo: () => translations?.info ?? EN_INFO,
   };
 }

@@ -2,7 +2,12 @@
   "meta": {
     "locale": "zh-TW",
     "version": "1.0.0",
-    "lastUpdated": "2025-12-04"
+    "lastUpdated": "2025-12-05"
+  },
+  "info": {
+    "title": "AT Protocol XRPC API",
+    "summary": "將 AT Protocol 的 lexicons 轉換為 OpenAPI schema 格式。",
+    "description": "本節包含 Bluesky 和 AT Protocol lexicons 的 HTTP API 參考文件。產生 bearer token 即可直接從文件測試 API 呼叫。"
   },
   "prefixes": {
     "base": "*若要了解如何呼叫此類 atproto API 端點，請參閱 [API 主機與認證](/docs/advanced-guides/api-directory) 指南。*",
@@ -14,5 +19,1677 @@
     "com.atproto.server": "*此端點屬於 atproto PDS 伺服器與帳號管理 API。請求通常需要認證，並直接發送至使用者自己的 PDS 實例。*",
     "app.bsky": "*此端點屬於 Bluesky 應用程式 Lexicon API（`app.bsky.*`）。不需認證的公開端點可直接對公開 Bluesky AppView API 發送請求：https://public.api.bsky.app。認證請求通常會發送至使用者的 PDS，並自動進行服務代理。認證請求可用於公開與非公開端點。*"
   },
-  "lexicons": {}
+  "lexicons": {
+    "app.bsky.actor.defs.bskyAppProgressGuide": {
+      "main": "如果設置，一個活動的進度指南。完成後，可以設置為未定義。應該具有未指定的字段來追蹤進度。"
+    },
+    "app.bsky.actor.defs.bskyAppStatePref": {
+      "main": "特定於 bsky.app 程序的各種狀態集合。第三方應用程序不應使用此項。",
+      "properties": {
+        "queuedNudges": "一個令牌陣列，用於識別應向使用者顯示的提示（模態視窗、彈出式視窗、導覽、突顯點）。",
+        "nuxs": "使用者遇到的 NUX 儲存空間。"
+      }
+    },
+    "app.bsky.actor.defs.contentLabelPref": {
+      "properties": {
+        "labelerDid": "此偏好設定適用於哪個標籤器？如果未定義，將全域套用。"
+      }
+    },
+    "app.bsky.actor.defs.feedViewPref": {
+      "properties": {
+        "feed": "摘要源的 URI，或描述該摘要源的識別符。",
+        "hideReplies": "在動態消息中隱藏回覆。",
+        "hideRepliesByUnfollowed": "如果回覆不是來自追蹤的使用者，則在動態中隱藏回覆。",
+        "hideRepliesByLikeCount": "如果回覆的讚數未達此數量，則在動態消息中隱藏回覆。",
+        "hideReposts": "在動態中隱藏轉發貼文。",
+        "hideQuotePosts": "隱藏動態訊息源中的引用貼文。"
+      }
+    },
+    "app.bsky.actor.defs.hiddenPostsPref": {
+      "properties": {
+        "items": "帳戶擁有者已隱藏的文章URI列表。"
+      }
+    },
+    "app.bsky.actor.defs.interestsPref": {
+      "properties": {
+        "tags": "在上線期間收集的描述帳戶所有人興趣的標籤列表。"
+      }
+    },
+    "app.bsky.actor.defs.knownFollowers": {
+      "main": "你也追蹤的該主題追蹤者"
+    },
+    "app.bsky.actor.defs.mutedWord": {
+      "main": "該帳戶所有者已靜音的詞語。",
+      "properties": {
+        "value": "靜音的詞本身。",
+        "targets": "沉默詞語的預期目標。",
+        "actorTarget": "要套用靜音字詞的使用者群組。如果未定義，則套用至所有使用者。",
+        "expiresAt": "靜音單詞將過期且不再適用的日期和時間。"
+      }
+    },
+    "app.bsky.actor.defs.mutedWordsPref": {
+      "properties": {
+        "items": "帳戶所有者已靜音的單詞列表。"
+      }
+    },
+    "app.bsky.actor.defs.nux": {
+      "main": "新用戶體驗 (NUX) 儲存物件",
+      "properties": {
+        "data": "供 NUX 使用的任意數據。結構由 NUX 本身定義。限制為 300 個字符。",
+        "expiresAt": "此時間日期為 NUX 將到期並應被視為已完成。"
+      }
+    },
+    "app.bsky.actor.defs.personalDetailsPref": {
+      "properties": {
+        "birthDate": "帳戶所有者的出生日期。"
+      }
+    },
+    "app.bsky.actor.defs.postInteractionSettingsPref": {
+      "main": "帳戶的預設貼文互動設定。這些值應該在建立新貼文時作為預設值應用。這些參考應該完全鏡像 threadgate 和 postgate 記錄。",
+      "properties": {
+        "threadgateAllowRules": "符合 threadgate 記錄。定義誰可以回覆此使用者貼文的規則清單。如果值是空陣列，沒有人可以回覆。如果值是未定義，任何人都可以回覆。",
+        "postgateEmbeddingRules": "匹配事後記錄。定義誰可以嵌入此使用者貼文的規則清單。如果值是空陣列或未定義，則不適用特定規則，任何人都可以嵌入。"
+      }
+    },
+    "app.bsky.actor.defs.statusView": {
+      "properties": {
+        "status": "帳戶的狀態。",
+        "embed": "與狀態相關聯的可選嵌入。",
+        "expiresAt": "此狀態將過期的日期。應用程式可能會選擇在過期後不再返回此狀態。",
+        "isActive": "如果狀態未過期則為真，如果已過期則為假。僅在設置過期時才存在。"
+      }
+    },
+    "app.bsky.actor.defs.threadViewPref": {
+      "properties": {
+        "sort": "線程排序模式。",
+        "prioritizeFollowedUsers": "在所有回覆的頂端顯示已關注的使用者。"
+      }
+    },
+    "app.bsky.actor.defs.verificationPrefs": {
+      "main": "驗證帳戶在應用程式中的外觀偏好設定。",
+      "properties": {
+        "hideBadges": "隱藏已驗證帳戶和受信任驗證者的藍色勾選徽章。"
+      }
+    },
+    "app.bsky.actor.defs.verificationState": {
+      "main": "代表此物件所附加使用者的驗證資訊。",
+      "properties": {
+        "verifications": "由此用戶受信任的驗證者代表發出的所有驗證。不包括不受信任的驗證者的驗證。",
+        "verifiedStatus": "用戶已驗證帳戶的身份。",
+        "trustedVerifierStatus": "用戶作為受信任驗證者的身份。"
+      }
+    },
+    "app.bsky.actor.defs.verificationView": {
+      "main": "對關聯主體的個別驗證。",
+      "properties": {
+        "issuer": "發出此驗證的使用者。",
+        "uri": "驗證記錄的 AT-URI。",
+        "isValid": "若驗證通過驗證則為真，否則為假。",
+        "createdAt": "驗證建立時的時間戳記。"
+      }
+    },
+    "app.bsky.actor.defs.viewerState": {
+      "main": "關於請求帳戶與主體帳戶之間關係的元數據。僅對已認證的請求有有意義的內容。"
+    },
+    "app.bsky.actor.getPreferences": {
+      "main": "取得附加到目前帳戶的私人偏好設定。預期用途是在多個裝置之間同步，以及帳戶遷移期間的匯入/匯出。需要驗證。"
+    },
+    "app.bsky.actor.getProfile": {
+      "main": "取得演員的詳細資料檔案檢視。不需要驗證，但包含經驗證的相關中繼資料。",
+      "parameters": {
+        "actor": "用來獲取帳戶配置文件的帳戶句柄或 DID。"
+      }
+    },
+    "app.bsky.actor.getProfiles": {
+      "main": "獲取多個演員的詳細檔案視圖。"
+    },
+    "app.bsky.actor.getSuggestions": {
+      "main": "取得建議的演員清單。預期用途是在新帳戶申請期間發現要追蹤的帳戶。",
+      "properties": {
+        "recId": "針對此建議使用 Snowflake，在提交建議事件時使用。"
+      }
+    },
+    "app.bsky.actor.profile": {
+      "main": "一個Bluesky帳戶檔案的聲明。",
+      "properties": {
+        "description": "自由格式的個人資料描述文字。",
+        "avatar": "要在帳戶的貼文旁邊顯示的小型圖像。又稱「個人資料圖片」",
+        "banner": "更大的水平圖像，顯示在個人資料檢視後面。",
+        "labels": "自標籤值，特定於 Bluesky 應用程式，在整體帳戶上。"
+      }
+    },
+    "app.bsky.actor.putPreferences": {
+      "main": "設定附加到帳戶的私人偏好設定。"
+    },
+    "app.bsky.actor.searchActors": {
+      "main": "尋找符合搜尋條件的演員（個人資料）。不需要身份驗證。",
+      "parameters": {
+        "q": "搜尋查詢字串。語法、片語、布林和分面未指定，但建議使用 Lucene 查詢語法。"
+      }
+    },
+    "app.bsky.actor.searchActorsTypeahead": {
+      "main": "尋找符合前綴搜尋詞的演員建議。預期用途是在文字欄位輸入時自動完成。不需要身份驗證。",
+      "parameters": {
+        "q": "搜尋查詢前綴詞；不是完整的查詢字符串。"
+      }
+    },
+    "app.bsky.actor.status": {
+      "main": "藍天帳戶狀態的聲明。",
+      "properties": {
+        "status": "帳戶的狀態。",
+        "embed": "與狀態相關聯的可選嵌入。",
+        "durationMinutes": "狀態的持續時間，以分鐘為單位。應用程式可以選擇施加最小和最大限制。"
+      }
+    },
+    "app.bsky.actor.status.live": {
+      "main": "宣傳一個帳戶目前正在提供直播內容。"
+    },
+    "app.bsky.embed.defs.aspectRatio": {
+      "main": "寬度:高度代表寬高比。它可能是近似值，可能不對應任何給定單位的絕對尺寸。"
+    },
+    "app.bsky.embed.external": {
+      "main": "某些外部連結內容（例如 URL 和「卡片」）的表示，嵌入到 Bluesky 記錄（例如貼文）中。"
+    },
+    "app.bsky.embed.images.image": {
+      "properties": {
+        "alt": "圖像的替代文字描述，用於無障礙訪問。"
+      }
+    },
+    "app.bsky.embed.images.viewImage": {
+      "properties": {
+        "thumb": "可以獲取圖像縮圖的完全限定 URL。例如，由應用程式檢視提供的 CDN 位置。",
+        "fullsize": "完整的URL，可以從中取得影像的大版本。可能是或可能不是確切的原始blob。例如，由App View提供的CDN位置。",
+        "alt": "圖像的替代文字描述，用於無障礙設計。"
+      }
+    },
+    "app.bsky.embed.record.viewRecord": {
+      "properties": {
+        "value": "記錄數據本身。"
+      }
+    },
+    "app.bsky.embed.video": {
+      "properties": {
+        "video": "MP4 視訊檔案。可能高達 100MB，之前限制為 50MB。",
+        "alt": "影片的替代文字描述，供無障礙使用。"
+      }
+    },
+    "app.bsky.feed.defs.clickthroughAuthor": {
+      "main": "用戶點擊進入摘要項目的作者"
+    },
+    "app.bsky.feed.defs.clickthroughEmbed": {
+      "main": "用戶點擊進入了提要項目的嵌入內容"
+    },
+    "app.bsky.feed.defs.clickthroughItem": {
+      "main": "用戶點擊進入了訊息源項目"
+    },
+    "app.bsky.feed.defs.clickthroughReposter": {
+      "main": "用戶點擊進入到動態項目的轉發者"
+    },
+    "app.bsky.feed.defs.contentModeUnspecified": {
+      "main": "宣告饋送生成器返回任何類型的貼文。"
+    },
+    "app.bsky.feed.defs.contentModeVideo": {
+      "main": "宣告該 feed generator 返回包含 app.bsky.embed.video embeds 的貼文。"
+    },
+    "app.bsky.feed.defs.feedViewPost": {
+      "properties": {
+        "feedContext": "由饋送生成器提供的上下文，可能會與互動一起傳回。"
+      }
+    },
+    "app.bsky.feed.defs.interaction": {
+      "properties": {
+        "feedContext": "最初由 getFeedSkeleton 上的 Feed 產生器提供的 Feed 項目上的上下文。"
+      }
+    },
+    "app.bsky.feed.defs.interactionLike": {
+      "main": "用戶喜歡了該動態項目"
+    },
+    "app.bsky.feed.defs.interactionQuote": {
+      "main": "使用者引用了動態項目"
+    },
+    "app.bsky.feed.defs.interactionReply": {
+      "main": "用戶回覆了動態項目"
+    },
+    "app.bsky.feed.defs.interactionRepost": {
+      "main": "用戶轉貼了該動態項目"
+    },
+    "app.bsky.feed.defs.interactionSeen": {
+      "main": "飼料項目已被使用者查看"
+    },
+    "app.bsky.feed.defs.interactionShare": {
+      "main": "使用者分享了摘要項目"
+    },
+    "app.bsky.feed.defs.replyRef": {
+      "properties": {
+        "grandparentAuthor": "當父級是對另一篇貼文的回覆時，這是該貼文的作者。"
+      }
+    },
+    "app.bsky.feed.defs.requestLess": {
+      "main": "要求在動態消息中顯示較少類似於給定動態消息項目的內容"
+    },
+    "app.bsky.feed.defs.requestMore": {
+      "main": "要求在動態消息中顯示更多類似給定動態項目的內容"
+    },
+    "app.bsky.feed.defs.skeletonFeedPost": {
+      "properties": {
+        "feedContext": "將被傳遞給客戶端的上下文，並可能與互動一起傳回給饋送生成器。"
+      }
+    },
+    "app.bsky.feed.defs.threadContext": {
+      "main": "此貼文在其所在執行緒中的相關詮釋資料。"
+    },
+    "app.bsky.feed.defs.viewerState": {
+      "main": "關於請求帳戶與主題內容關係的元資料。僅對已驗證的請求有意義的內容。"
+    },
+    "app.bsky.feed.describeFeedGenerator": {
+      "main": "取得關於摘要生成器的資訊，包括政策和提供的摘要 URI。不需要驗證；由摘要生成器服務實施（不是應用程式檢視）。"
+    },
+    "app.bsky.feed.generator": {
+      "main": "聲明饋送生成器存在及包含其相關中繼資料的記錄。該記錄可存在於任何儲存庫中。",
+      "properties": {
+        "acceptsInteractions": "聲明一個饋送接受來自客戶端通過 app.bsky.feed.sendInteractions 的反饋互動",
+        "labels": "自我標籤值"
+      }
+    },
+    "app.bsky.feed.getActorFeeds": {
+      "main": "取得演員創建的飼料清單（飼料生成器記錄）（在演員的儲存庫中）。"
+    },
+    "app.bsky.feed.getActorLikes": {
+      "main": "取得一個參與者按讚的貼文清單。需要驗證，參與者必須是請求帳戶。"
+    },
+    "app.bsky.feed.getAuthorFeed": {
+      "main": "獲取一個演員的「作者動態」視圖（作者發佈的貼文和轉貼）。不需要身份驗證。",
+      "parameters": {
+        "filter": "要在回應中包含的貼文/轉貼類型的組合。"
+      }
+    },
+    "app.bsky.feed.getFeed": {
+      "main": "從演員選定的饋送生成器獲取水合饋送。由應用程序視圖實現。"
+    },
+    "app.bsky.feed.getFeedGenerator": {
+      "main": "取得摘要生成器的資訊。由 AppView 實現。",
+      "properties": {
+        "isOnline": "指示饋送產生器服務最近是否在線，否則似乎處於無活動狀態。",
+        "isValid": "指示訊息源生成器服務是否與記錄聲明相容。"
+      },
+      "parameters": {
+        "feed": "飼料產生器記錄的 AT-URI。"
+      }
+    },
+    "app.bsky.feed.getFeedGenerators": {
+      "main": "取得有關飼料生成器列表的資訊。"
+    },
+    "app.bsky.feed.getFeedSkeleton": {
+      "main": "取得由饋送生成器提供的饋送骨架。驗證為選擇性，取決於提供者要求，並提供請求者的 DID。由饋送生成器服務實施。",
+      "parameters": {
+        "feed": "對進行請求的特定訊息源的訊息源產生器記錄的參考。"
+      }
+    },
+    "app.bsky.feed.getLikes": {
+      "main": "取得參考某個主題（按 AT-URI 和 CID）的相似記錄。",
+      "parameters": {
+        "uri": "主體的 AT-URI（例如，一個貼文記錄）。",
+        "cid": "主體記錄的 CID（又稱記錄的特定版本），用於篩選按讚。"
+      }
+    },
+    "app.bsky.feed.getListFeed": {
+      "main": "從列表中獲取最近貼文的動態（列表中任何參與者的貼文和轉貼）。不需要身份驗證。",
+      "parameters": {
+        "list": "對列表記錄的引用 (AT-URI)。"
+      }
+    },
+    "app.bsky.feed.getPostThread": {
+      "main": "取得執行緒中的貼文。不需要驗證，但對於已驗證的請求將應用其他中繼資料和篩選。",
+      "parameters": {
+        "uri": "貼文記錄的參考 (AT-URI)。",
+        "depth": "回應中應該包含多少層級的回覆深度。",
+        "parentHeight": "要包含多少級別的父級（以及祖父級等）文章。"
+      }
+    },
+    "app.bsky.feed.getPosts": {
+      "main": "獲取指定帖文列表（按 AT-URI）的瀏覽次數。這有時被稱為「補充」「提要骨架」。",
+      "parameters": {
+        "uris": "要返回hydrated views的post AT-URIs清單。"
+      }
+    },
+    "app.bsky.feed.getQuotes": {
+      "main": "取得給定文章的引言清單。",
+      "parameters": {
+        "uri": "文章記錄的參考 (AT-URI)",
+        "cid": "如果提供，篩選特定版本（按CID）的貼文記錄的引用。"
+      }
+    },
+    "app.bsky.feed.getRepostedBy": {
+      "main": "取得指定文章的轉發列表。",
+      "parameters": {
+        "uri": "貼文記錄的參考 (AT-URI)",
+        "cid": "如果提供，過濾特定版本（透過 CID）的貼文記錄的轉貼。"
+      }
+    },
+    "app.bsky.feed.getSuggestedFeeds": {
+      "main": "取得請求帳戶的建議摘要來源（摘要生成器）列表。"
+    },
+    "app.bsky.feed.getTimeline": {
+      "main": "取得請求帳戶的首頁時間軸視圖。這應該是某種反向時間順序的動態消息。",
+      "parameters": {
+        "algorithm": "時間軸的「演算法」變體。實現特定。注意：大多數供稿靈活性已移至供稿生成器機制。"
+      }
+    },
+    "app.bsky.feed.like": {
+      "main": "記錄聲明對某項主旨內容的「按讚」。"
+    },
+    "app.bsky.feed.post": {
+      "main": "包含 Bluesky 貼文的記錄。",
+      "properties": {
+        "text": "主要的貼文內容。如果有嵌入內容，可能是空字符串。",
+        "facets": "文本的註解（提及、網址、主題標籤等）",
+        "langs": "表示文章主要文字內容的人類語言。",
+        "labels": "此貼文的自標籤值。實際上是內容警告。",
+        "tags": "除了文章文本和面向方面中包含的任何主題標籤外，還可包括其他主題標籤。",
+        "createdAt": "客戶端聲明的時間戳記，表示此貼文最初建立的時間。"
+      }
+    },
+    "app.bsky.feed.postgate": {
+      "main": "定義貼文互動規則的記錄。貼文門禁記錄的記錄鑰匙（rkey）必須與貼文的記錄鑰匙相符，且該記錄必須位於同一儲存庫中。",
+      "properties": {
+        "post": "參考(AT-URI)至貼文記錄。",
+        "detachedEmbeddingUris": "作者已分離的嵌入此貼文的 AT-URI 清單。",
+        "embeddingRules": "定義誰可以嵌入此貼文的規則清單。如果值是空陣列或未定義，則不適用特定規則，任何人都可以嵌入。"
+      }
+    },
+    "app.bsky.feed.postgate.disableRule": {
+      "main": "停用此貼文的嵌入。"
+    },
+    "app.bsky.feed.repost": {
+      "main": "代表現有Bluesky貼文的「轉貼」的記錄。"
+    },
+    "app.bsky.feed.searchPosts": {
+      "main": "找到符合搜尋條件的貼文，返回這些貼文的檢視。",
+      "properties": {
+        "hitsTotal": "搜尋結果數量。可選項，可能經過四捨五入/截斷，且可能無法分頁瀏覽所有結果。"
+      },
+      "parameters": {
+        "q": "搜尋查詢字串；語法、片語、布林運算和面向搜尋未指定，但建議使用 Lucene 查詢語法。",
+        "sort": "指定結果的排名順序。",
+        "since": "篩選在指定日期時間之後的貼文結果（包含該日期時間）。預期使用「sortAt」時間戳，可能與「createdAt」不符。可以是日期時間，或僅是 ISO 日期 (YYYY-MM-DD)。",
+        "until": "篩選在指定日期時間之前的貼文結果（不含該日期時間）。預期使用「sortAt」時間戳記，其可能與「createdAt」不相符。可以是日期時間，或僅是 ISO 日期格式（YYYY-MM-DD）。",
+        "mentions": "篩選提及給定帳號的貼文。在查詢時間前將帳號解析為 DID。僅匹配富文本 Facet 提及。",
+        "author": "篩選指定帳戶的貼文。在查詢時間前，帳號會被解析為 DID。",
+        "lang": "篩選指定語言的貼文。預期基於貼文語言欄位，但伺服器可能會覆寫語言偵測。",
+        "domain": "篩選到包含連結到指定網域（主機名稱）的 URL（Facet 連結或嵌入）的貼文。伺服器可能會應用主機名稱正規化。",
+        "url": "篩選包含指向此 URL 的連結（facet 連結或嵌入）的貼文。伺服器可能會套用 URL 正規化或模糊比對。",
+        "tag": "篩選具有給定標籤（主題標籤）的貼文，根據富文本刻面或標籤欄位。不要包含雜湊（#）前綴。可以指定多個標籤，使用「AND」進行匹配。",
+        "cursor": "可選的分頁機制；可能不一定允許滾動瀏覽整個結果集。"
+      }
+    },
+    "app.bsky.feed.sendInteractions": {
+      "main": "將與饋送項目的互動資訊傳送回提供它們的饋送生成器。"
+    },
+    "app.bsky.feed.threadgate": {
+      "main": "定義線程交互門控規則的記錄（又稱回覆控制）。線程門控記錄的記錄鍵（rkey）必須與線程根帖子的記錄鍵相匹配，且該記錄必須位於同一存儲庫中。",
+      "properties": {
+        "post": "對貼文記錄的參考（AT-URI）。",
+        "allow": "定義誰可以回覆此貼文的規則清單。如果值是空陣列，沒有人可以回覆。如果值未定義，任何人都可以回覆。",
+        "hiddenReplies": "隱藏回覆 URI 的列表。"
+      }
+    },
+    "app.bsky.feed.threadgate.followerRule": {
+      "main": "允許來自追蹤你的參與者的回覆。"
+    },
+    "app.bsky.feed.threadgate.followingRule": {
+      "main": "允許來自您追蹤的演員的回覆。"
+    },
+    "app.bsky.feed.threadgate.listRule": {
+      "main": "允許清單上的行為者進行回覆。"
+    },
+    "app.bsky.feed.threadgate.mentionRule": {
+      "main": "允許在您的貼文中提到的演員進行回覆。"
+    },
+    "app.bsky.graph.block": {
+      "main": "宣告針對另一個帳戶的「封鎖」關係的記錄。注意：在 Bluesky 中封鎖是公開的；詳見部落格文章。",
+      "properties": {
+        "subject": "要被封鎖帳戶的 DID。"
+      }
+    },
+    "app.bsky.graph.defs.curatelist": {
+      "main": "用於策展目的（例如列表訂閱源或互動閘門）的演員清單。"
+    },
+    "app.bsky.graph.defs.modlist": {
+      "main": "要應用聚合審核操作（靜音/封鎖）的行為者清單。"
+    },
+    "app.bsky.graph.defs.notFoundActor": {
+      "main": "表示某個句柄或 DID 無法被解析"
+    },
+    "app.bsky.graph.defs.referencelist": {
+      "main": "僅供參考之用的演員列表，例如在入門包中使用。"
+    },
+    "app.bsky.graph.defs.relationship": {
+      "main": "列出一個參與者（未在物件中指示）與目標參與者（物件中包含的 DID）之間的雙向圖形關係",
+      "properties": {
+        "following": "如果該演員遵循此 DID，這是追蹤記錄的 AT-URI",
+        "followedBy": "如果演員後面跟著這個 DID，包含追蹤記錄的 AT-URI"
+      }
+    },
+    "app.bsky.graph.follow": {
+      "main": "聲明與另一個帳戶的社交「追蹤」關係的記錄。重複的追蹤將被 AppView 忽略。"
+    },
+    "app.bsky.graph.getActorStarterPacks": {
+      "main": "取得由該演員建立的入門包清單。"
+    },
+    "app.bsky.graph.getBlocks": {
+      "main": "列舉請求帳戶目前正在封鎖的帳戶。需要身份驗證。"
+    },
+    "app.bsky.graph.getFollowers": {
+      "main": "列舉跟隨指定帳戶（參與者）的帳戶。"
+    },
+    "app.bsky.graph.getFollows": {
+      "main": "列舉指定帳戶（行為者）所跟隨的帳戶。"
+    },
+    "app.bsky.graph.getKnownFollowers": {
+      "main": "列舉關注某個指定帳戶（參與者）且被檢視者關注的帳戶。"
+    },
+    "app.bsky.graph.getList": {
+      "main": "獲取指定列表的\"視圖\"（包含額外的上下文）。",
+      "parameters": {
+        "list": "要補充的列表記錄的參考（AT-URI）。"
+      }
+    },
+    "app.bsky.graph.getListBlocks": {
+      "main": "取得請求帳戶（演員）封鎖的模組清單。需要身份驗證。"
+    },
+    "app.bsky.graph.getListMutes": {
+      "main": "列舉請求帳戶（行為人）目前已靜音的模組清單。需要認證。"
+    },
+    "app.bsky.graph.getLists": {
+      "main": "列舉由指定帳戶（行為者）建立的清單。",
+      "parameters": {
+        "actor": "要枚舉清單的帳戶 (行為者)。"
+      }
+    },
+    "app.bsky.graph.getMutes": {
+      "main": "列舉請求帳戶（參與者）目前已靜音的帳戶。需要身份驗證。"
+    },
+    "app.bsky.graph.getRelationships": {
+      "main": "列舉一個帳號與其他帳號之間的公開關係。不需要身份驗證。",
+      "parameters": {
+        "actor": "主要帳戶請求關係。",
+        "others": "要關聯回主要帳戶的「其他」帳戶清單。"
+      }
+    },
+    "app.bsky.graph.getStarterPack": {
+      "main": "取得入門套組的檢視。",
+      "parameters": {
+        "starterPack": "起始包記錄的參考 (AT-URI)。"
+      }
+    },
+    "app.bsky.graph.getStarterPacks": {
+      "main": "取得首發包列表的檢視次數。"
+    },
+    "app.bsky.graph.getSuggestedFollowsByActor": {
+      "main": "列舉追蹤類似於給定帳戶（參與者）的帳戶。預期用途是在追蹤一個帳戶後立即推薦其他帳戶。",
+      "properties": {
+        "isFallback": "如果為真，回應已降級使用通用結果，且未使用 relativeToDid 進行範圍限定",
+        "recId": "用於此推薦，在提交推薦事件時使用的 Snowflake。"
+      }
+    },
+    "app.bsky.graph.list": {
+      "main": "代表帳戶（演員）列表的記錄。範圍包括審核導向的列表和策展導向的列表。",
+      "properties": {
+        "purpose": "定義列表的用途（即審核導向或策管導向）",
+        "name": "列表的顯示名稱；不能為空。"
+      }
+    },
+    "app.bsky.graph.listblock": {
+      "main": "代表針對整個帳戶(參與者)列表的區塊關係的記錄。",
+      "properties": {
+        "subject": "對模組清單記錄的參考（AT-URI）。"
+      }
+    },
+    "app.bsky.graph.listitem": {
+      "main": "代表帳戶包含在特定清單中的記錄。AppView 會忽略重複的 listitem 記錄。",
+      "properties": {
+        "subject": "列表中包含的帳戶。",
+        "list": "參考 (AT-URI) 至列表記錄 (app.bsky.graph.list)。"
+      }
+    },
+    "app.bsky.graph.muteActor": {
+      "main": "為指定的帳戶建立靜音關係。靜音在 Bluesky 中是私密的。需要驗證。"
+    },
+    "app.bsky.graph.muteActorList": {
+      "main": "為指定的帳戶列表建立靜音關係。靜音在 Bluesky 中是私密的。需要身份驗證。"
+    },
+    "app.bsky.graph.muteThread": {
+      "main": "靜音一個討論串，防止來自該討論串及其任何子討論串的通知。靜音在 Bluesky 中是私密的。需要身份驗證。"
+    },
+    "app.bsky.graph.searchStarterPacks": {
+      "main": "查找符合搜尋條件的入門套件。不需要身份驗證。",
+      "parameters": {
+        "q": "搜尋查詢字串。語法、短語、布林和面向檢索未指定，但建議使用 Lucene 查詢語法。"
+      }
+    },
+    "app.bsky.graph.starterpack": {
+      "main": "定義新用戶入門套件的角色和訊息源的記錄。",
+      "properties": {
+        "name": "入門包的顯示名稱；不能為空。",
+        "list": "對列表記錄的參考 (AT-URI)。"
+      }
+    },
+    "app.bsky.graph.unmuteActor": {
+      "main": "取消靜音指定的帳戶。需要身驗證。"
+    },
+    "app.bsky.graph.unmuteActorList": {
+      "main": "取消靜音指定的帳戶列表。需要身份驗證。"
+    },
+    "app.bsky.graph.unmuteThread": {
+      "main": "取消靜音指定的討論串。需要身份驗證。"
+    },
+    "app.bsky.graph.verification": {
+      "main": "宣告兩個帳戶之間驗證關係的記錄。只有當驗證由應用程式認為可信任的帳戶發出時，應用程式才會將驗證視為有效。",
+      "properties": {
+        "subject": "驗證適用於該對象的 DID。",
+        "handle": "驗證套用對象在驗證時刻的操作代碼，這可能與查看時的代碼不同。只有當前操作代碼與驗證時刻的操作代碼相符時，驗證才有效。",
+        "displayName": "驗證時適用主體的顯示名稱，可能與查看時不同。只有當前顯示名稱與驗證時的名稱相符時，驗證才有效。",
+        "createdAt": "驗證建立的日期。"
+      }
+    },
+    "app.bsky.labeler.defs.labelerPolicies": {
+      "properties": {
+        "labelValues": "此標籤器發佈的標籤值。可能包括全域或自訂標籤。",
+        "labelValueDefinitions": "由此標籤機器建立的標籤值，並以其獨佔方式限定範圍。此處定義的標籤將覆蓋此標籤機器的全域標籤定義。"
+      }
+    },
+    "app.bsky.labeler.defs.labelerViewDetailed": {
+      "properties": {
+        "reasonTypes": "此服務適用範圍內的報告原因「代碼」集合，用於審查和採取行動。這些通常與政策類別相符。如果未定義（不同於空陣列），則允許所有原因類型。",
+        "subjectTypes": "此服務接受報告的主體類型集合（帳戶、記錄等）。",
+        "subjectCollections": "可報告至此服務的記錄類型集合（集合 NSIDs）。如果未定義（與空陣列不同），預設為任何記錄類型。"
+      }
+    },
+    "app.bsky.labeler.getServices": {
+      "main": "取得標籤服務清單的相關資訊。"
+    },
+    "app.bsky.labeler.service": {
+      "main": "標籤服務存在的宣告。",
+      "properties": {
+        "reasonTypes": "本服務審查和處理的報告原因「代碼」集合，通常與政策類別相一致。如果未定義（與空陣列不同），則允許所有原因類型。",
+        "subjectTypes": "此服務接受報告的主體類型集合（帳戶、記錄等）。",
+        "subjectCollections": "可以報告至此服務的記錄類型集合（集合 NSIDs）。如果未定義（與空陣列不同），預設為任何記錄類型。"
+      }
+    },
+    "app.bsky.notification.getUnreadCount": {
+      "main": "計算請求賬戶未讀通知的數量。需要身份驗證。"
+    },
+    "app.bsky.notification.listNotifications": {
+      "main": "列舉請求帳戶的通知。需要身份驗證。",
+      "parameters": {
+        "reasons": "要在回應中包含的通知原因。"
+      }
+    },
+    "app.bsky.notification.listNotifications.notification": {
+      "properties": {
+        "reason": "預期的值為 'like'、'repost'、'follow'、'mention'、'reply'、'quote'、'starterpack-joined'、'verified' 和 'unverified'。"
+      }
+    },
+    "app.bsky.notification.putPreferences": {
+      "main": "設定帳戶的通知相關偏好設定。需要身份驗證。"
+    },
+    "app.bsky.notification.registerPush": {
+      "main": "註冊以透過指定的服務接收推送通知，適用於請求的帳戶。需要身份驗證。"
+    },
+    "app.bsky.notification.updateSeen": {
+      "main": "通知伺服器請求帳戶已查看通知。需要認證。"
+    },
+    "app.bsky.richtext.facet": {
+      "main": "富文本中子字符串的註解。"
+    },
+    "app.bsky.richtext.facet.byteSlice": {
+      "main": "指定刻面功能適用的子字符串範圍。開始索引包含，結束索引不包含。索引為零索引，計算 UTF-8 編碼文本的字節數。注意：某些語言（如 Javascript）使用 UTF-16 或 Unicode 代碼點進行字符串切片索引；在這些語言中，在使用刻面前先轉換為字節數組。"
+    },
+    "app.bsky.richtext.facet.link": {
+      "main": "網址的 Facet 功能。文字網址可能已被簡化或截斷，但 Facet 參考應該是完整的網址。"
+    },
+    "app.bsky.richtext.facet.mention": {
+      "main": "提及另一個帳戶的 Facet 功能。文字通常是一個句柄，包括 '@' 前綴，但 Facet 參考是 DID。"
+    },
+    "app.bsky.richtext.facet.tag": {
+      "main": "主題標籤的面向特徵。文本通常包含「#」前綴，但面向引用不應包含（雙主題標籤的情況除外）。"
+    },
+    "app.bsky.video.defs.jobStatus": {
+      "properties": {
+        "state": "視頻處理工作的狀態。所有未列為已知值的值表示工作正在進行中。",
+        "progress": "在目前處理狀態中的進展。"
+      }
+    },
+    "app.bsky.video.getJobStatus": {
+      "main": "取得影片處理工作的狀態詳情。"
+    },
+    "app.bsky.video.getUploadLimits": {
+      "main": "取得已認證使用者的影片上傳限制。"
+    },
+    "app.bsky.video.uploadVideo": {
+      "main": "上傳一段影片以供處理，然後儲存在 PDS 上。"
+    },
+    "chat.bsky.actor.declaration": {
+      "main": "Bluesky 聊天帳戶的聲明。"
+    },
+    "chat.bsky.actor.defs.profileViewBasic": {
+      "properties": {
+        "chatDisabled": "當演員無法主動參與對話時設置為真"
+      }
+    },
+    "chat.bsky.convo.addReaction": {
+      "main": "為消息添加表情符號反應。需要身份驗證。它是冪等的，因此來自同一用戶對相同表情符號的多次調用會產生單個反應。"
+    },
+    "chat.bsky.convo.defs.messageInput": {
+      "properties": {
+        "facets": "文本註釋（提及、URL、主題標籤等）"
+      }
+    },
+    "chat.bsky.convo.defs.messageView": {
+      "properties": {
+        "facets": "文本的註釋（提及、URL、主題標籤等）",
+        "reactions": "對此訊息的反應，按建立時間遞增排序。"
+      }
+    },
+    "chat.bsky.convo.getConvoAvailability": {
+      "main": "取得要求者及其他成員是否可以聊天。如果找到這些成員的現有對話，則會返回。"
+    },
+    "chat.bsky.convo.removeReaction": {
+      "main": "從訊息中移除表情符號反應。需要身份驗證。此操作具有冪等性，因此相同使用者對相同表情符號的多次呼叫會導致該反應不存在，即使它已經不存在。"
+    },
+    "chat.bsky.moderation.getMessageContext": {
+      "parameters": {
+        "convoId": "訊息來自的對話。注意：此欄位最終將是必需的。"
+      }
+    },
+    "com.atproto.admin.deleteAccount": {
+      "main": "刪除使用者帳戶作為管理員。"
+    },
+    "com.atproto.admin.disableAccountInvites": {
+      "main": "禁用帳戶接收新的邀請碼，但不會使現有碼失效。",
+      "properties": {
+        "note": "禁用邀請的可選原因。"
+      }
+    },
+    "com.atproto.admin.disableInviteCodes": {
+      "main": "禁用某些代碼集合和/或與某組用戶相關的所有代碼。"
+    },
+    "com.atproto.admin.enableAccountInvites": {
+      "main": "重新啟用帳戶接收邀請碼的能力。",
+      "properties": {
+        "note": "啟用邀請的可選原因。"
+      }
+    },
+    "com.atproto.admin.getAccountInfo": {
+      "main": "獲取帳戶的詳細資訊。"
+    },
+    "com.atproto.admin.getAccountInfos": {
+      "main": "取得一些帳戶的詳細資訊。"
+    },
+    "com.atproto.admin.getInviteCodes": {
+      "main": "取得邀請碼的管理員檢視。"
+    },
+    "com.atproto.admin.getSubjectStatus": {
+      "main": "取得主體（帳戶、記錄或 blob）的服務特定管理員狀態。"
+    },
+    "com.atproto.admin.searchAccounts": {
+      "main": "取得符合您搜尋查詢的帳戶清單。"
+    },
+    "com.atproto.admin.sendEmail": {
+      "main": "發送電子郵件到使用者的帳戶電子郵件地址。",
+      "properties": {
+        "comment": "寄件人的附加評論，不會在電子郵件本身中使用，但有助於為審核者/審閱者提供更多背景資訊"
+      }
+    },
+    "com.atproto.admin.updateAccountEmail": {
+      "main": "更新帳戶電子郵件的管理措施。",
+      "properties": {
+        "account": "倉庫的句柄或 DID。"
+      }
+    },
+    "com.atproto.admin.updateAccountHandle": {
+      "main": "管理操作以更新帳戶的帳號。"
+    },
+    "com.atproto.admin.updateAccountPassword": {
+      "main": "以系統管理員身份更新使用者帳戶的密碼。"
+    },
+    "com.atproto.admin.updateAccountSigningKey": {
+      "main": "更新帳戶在其 Did 文件中的簽署金鑰的行政操作。",
+      "properties": {
+        "signingKey": "Did-key 格式的公鑰"
+      }
+    },
+    "com.atproto.admin.updateSubjectStatus": {
+      "main": "更新主體（帳戶、記錄或 Blob）的服務特定管理員狀態。"
+    },
+    "com.atproto.identity.defs.identityInfo": {
+      "properties": {
+        "handle": "帳戶的已驗證代號；如果代號與 DID 文件不匹配，則為 'handle.invalid'。",
+        "didDoc": "身份的完整 DID 文件。"
+      }
+    },
+    "com.atproto.identity.getRecommendedDidCredentials": {
+      "main": "描述應該包含在遷移到此服務的帳戶的 DID 文件中的憑證。",
+      "properties": {
+        "rotationKeys": "推薦的 PLC dids 輪換密鑰。對於 did:webs 應該是未定義的（或被忽略）。"
+      }
+    },
+    "com.atproto.identity.refreshIdentity": {
+      "main": "要求伺服器重新解析身分識別（DID 和帳號）。伺服器可能會忽略此請求，或根據伺服器的角色、實作和政策要求身分驗證。"
+    },
+    "com.atproto.identity.requestPlcOperationSignature": {
+      "main": "請求一封包含代碼的電郵，以便申請已簽署的 PLC 操作。需要驗證。"
+    },
+    "com.atproto.identity.resolveDid": {
+      "main": "將 DID 解析為 DID 文件。不進行雙向驗證句柄。",
+      "properties": {
+        "didDoc": "身份的完整 DID 文件。"
+      },
+      "parameters": {
+        "did": "待解決的 DID。"
+      }
+    },
+    "com.atproto.identity.resolveHandle": {
+      "main": "將 atproto 句柄（主機名）解析為 DID。不一定對照 DID 文檔進行雙向驗證。",
+      "parameters": {
+        "handle": "要解析的句柄。"
+      }
+    },
+    "com.atproto.identity.resolveIdentity": {
+      "main": "解析身份識別（DID 或句柄）至完整身份（DID 文件和已驗證句柄）。",
+      "parameters": {
+        "identifier": "處理或 DID 以解決。"
+      }
+    },
+    "com.atproto.identity.signPlcOperation": {
+      "main": "簽署一個 PLC 操作以更新請求 DID 文件中的某些值。",
+      "properties": {
+        "token": "通過 com.atproto.identity.requestPlcOperationSignature 收到的令牌"
+      }
+    },
+    "com.atproto.identity.submitPlcOperation": {
+      "main": "驗證 PLC 操作以確保它不違反服務的約束條件或使身份進入不良狀態，然後將其提交給 PLC 註冊表"
+    },
+    "com.atproto.identity.updateHandle": {
+      "main": "更新目前帳戶的用戶名。驗證用戶名的有效性，並在必要時更新 did:plc 文件。由 PDS 實現，並需要身份驗證。",
+      "properties": {
+        "handle": "新的把手。"
+      }
+    },
+    "com.atproto.label.defs.label": {
+      "main": "在 atproto 資源（例如儲存庫或記錄）上的元資料標籤。",
+      "properties": {
+        "ver": "標籤物件的 AT Protocol 版本。",
+        "src": "創建此標籤的演員的 DID。",
+        "uri": "此標籤適用的記錄、存放庫（帳戶）或其他資源的 URI。",
+        "cid": "可選地，CID 指定此標籤適用的「uri」資源的特定版本。",
+        "val": "這個標籤的數值或類型的簡短字符串名稱。",
+        "neg": "如果為真，這是一個否定標籤，覆蓋先前的標籤。",
+        "cts": "建立此標籤的時間戳記。",
+        "exp": "此標籤過期（不再適用）的時間戳記。",
+        "sig": "簽署的 dag-cbor 編碼標籤。"
+      }
+    },
+    "com.atproto.label.defs.labelValueDefinition": {
+      "main": "聲明標籤值及其預期的解釋和行為。",
+      "properties": {
+        "identifier": "正在定義的標籤的值。只能包含小寫 ASCII 字元和 '-' 字元 ([a-z-]+)。",
+        "severity": "客戶應該如何視覺上傳達此標籤？「inform」表示中立且資訊性；「alert」表示負面和警告；「none」表示不顯示任何內容。",
+        "blurs": "這個標籤在應用於UI時應該隱藏什麼？「content」隱藏目標的全部；「media」隱藏圖片/視頻/音訊；「none」不隱藏任何內容。",
+        "defaultSetting": "此標籤的預設設定。",
+        "adultOnly": "使用者是否需要啟用成人內容才能配置此標籤？"
+      }
+    },
+    "com.atproto.label.defs.labelValueDefinitionStrings": {
+      "main": "描述UI中標籤的字串，本地化為特定語言。",
+      "properties": {
+        "lang": "這些字串所用語言的代碼。",
+        "name": "標籤的簡短易讀名稱。",
+        "description": "標籤含義的較長描述以及為什麼可能會應用該標籤。"
+      }
+    },
+    "com.atproto.label.defs.selfLabel": {
+      "main": "元資料標籤，位於 atproto 記錄上，由作者在記錄內發佈。請注意，結構描述應使用 #selfLabels，而非 #selfLabel。",
+      "properties": {
+        "val": "此標籤的值或類型的簡短字符串名稱。"
+      }
+    },
+    "com.atproto.label.defs.selfLabels": {
+      "main": "在atproto記錄上的元數據標籤，由作者在記錄內發布。"
+    },
+    "com.atproto.label.queryLabels": {
+      "main": "找到與提供的 AT-URI 模式相關的標籤。公開的審核服務端點，但使用身份驗證時可能會返回不同或額外的結果。",
+      "parameters": {
+        "uriPatterns": "要匹配的 AT URI 模式列表（布林值 'OR'）。每個可以是前綴（以 '*' 結尾；將匹配包括導至 '*' 的字串），或完整 URI。",
+        "sources": "要篩選的標籤來源（DID）選項列表。"
+      }
+    },
+    "com.atproto.label.subscribeLabels": {
+      "main": "訂閱標籤（及否定）的流。由 mod 服務實現的公開端點。使用與 repo 事件流相同的序列化方案。",
+      "parameters": {
+        "cursor": "要回填的最後已知事件序列號。"
+      }
+    },
+    "com.atproto.lexicon.schema": {
+      "main": "詞典架構本身的表示方式，當作為 atproto 記錄發布時。請注意，架構語言未在詞典中定義；此中繼架構目前僅包含單一版本欄位（'lexicon'）。請參閱 atproto 規範以了解其他預期的頂層欄位（'id'、'defs' 等）的說明。",
+      "properties": {
+        "lexicon": "指示詞彙語言的「版本」。對於目前的 atproto/Lexicon 架構系統必須為「1」。"
+      }
+    },
+    "com.atproto.moderation.createReport": {
+      "main": "提交關於 atproto 帳戶或記錄的審核報告。由審核服務實施（由 PDS 代理），並需要身份驗證。",
+      "properties": {
+        "reasonType": "指示報告所涉及違規行為的廣泛類別。",
+        "reason": "關於內容和違規行為的額外背景資訊。"
+      }
+    },
+    "com.atproto.moderation.defs.reasonAppeal": {
+      "main": "申請：申請對先前採取的審核行動進行上訴"
+    },
+    "com.atproto.moderation.defs.reasonMisleading": {
+      "main": "誤導性身份、從屬關係或內容"
+    },
+    "com.atproto.moderation.defs.reasonOther": {
+      "main": "其他：不屬於其他報告類別的報告"
+    },
+    "com.atproto.moderation.defs.reasonRude": {
+      "main": "粗魯、騷擾、露骨或其他不受歡迎的行為"
+    },
+    "com.atproto.moderation.defs.reasonSexual": {
+      "main": "不想要的或標籤錯誤的性內容"
+    },
+    "com.atproto.moderation.defs.reasonSpam": {
+      "main": "垃圾郵件：頻繁不需要的推廣、回覆、提及"
+    },
+    "com.atproto.moderation.defs.reasonViolation": {
+      "main": "違反伺服器規則、法律、服務條款"
+    },
+    "com.atproto.moderation.defs.subjectType": {
+      "main": "描述可能被舉報的主題類型的標籤。"
+    },
+    "com.atproto.repo.applyWrites": {
+      "main": "應用存儲庫創建、更新和刪除的批量交易。需要身份驗證，由 PDS 實現。",
+      "properties": {
+        "repo": "儲存庫的句柄或 DID（又稱為目前帳戶）。",
+        "validate": "可以設置為 'false' 以跳過所有操作中的記錄數據的詞彙表架構驗證，設置為 'true' 以要求驗證，或保持未設置以僅對已知詞彙表進行驗證。",
+        "swapCommit": "如果提供，如果目前儲存庫提交 CID 與此值不符，整個操作將失敗。用於防止衝突的儲存庫變異。"
+      }
+    },
+    "com.atproto.repo.applyWrites.create": {
+      "main": "創建新記錄的操作。",
+      "properties": {
+        "rkey": "註：maxLength 與記錄鍵格式重複。暫時保留以確保向後相容性。"
+      }
+    },
+    "com.atproto.repo.applyWrites.delete": {
+      "main": "刪除現有記錄的操作。"
+    },
+    "com.atproto.repo.applyWrites.update": {
+      "main": "更新現有記錄的操作。"
+    },
+    "com.atproto.repo.createRecord": {
+      "main": "建立單一新的儲存庫記錄。需要身份驗證，由 PDS 實現。",
+      "properties": {
+        "repo": "倉庫的句柄或 DID（又名目前帳戶）。",
+        "collection": "記錄集合的 NSID。",
+        "rkey": "記錄鑰匙。",
+        "validate": "可設為 'false' 以跳過記錄資料的詞彙表 (Lexicon) 綱要驗證、'true' 以要求驗證，或保持未設定以僅針對已知的詞彙表進行驗證。",
+        "record": "記錄本身。必須包含一個 $type 欄位。",
+        "swapCommit": "與上一個提交進行比較和交換（按 CID）。"
+      }
+    },
+    "com.atproto.repo.deleteRecord": {
+      "main": "刪除存儲庫記錄，或確保它不存在。需要身份驗證，由 PDS 實施。",
+      "properties": {
+        "repo": "儲存庫的句柄或 DID（又稱為目前帳戶）。",
+        "collection": "記錄集合的 NSID。",
+        "rkey": "記錄密鑰。",
+        "swapRecord": "與前一筆記錄按 CID 進行比較和交換。",
+        "swapCommit": "與前一個 CID 提交進行比較和交換。"
+      }
+    },
+    "com.atproto.repo.describeRepo": {
+      "main": "獲取有關帳戶和存儲庫的信息，包括集合列表。不需要身份驗證。",
+      "properties": {
+        "didDoc": "這個帳戶的完整 DID 文件。",
+        "collections": "此儲存庫至少包含一筆記錄的所有集合 (NSID) 的清單。",
+        "handleIsCorrect": "指示控制代碼目前是否有效（雙向解析）"
+      },
+      "parameters": {
+        "repo": "儲存庫的句柄或 DID。"
+      }
+    },
+    "com.atproto.repo.getRecord": {
+      "main": "從儲存庫獲取單一記錄。不需要身份驗證。",
+      "parameters": {
+        "repo": "存儲庫的句柄或 DID。",
+        "collection": "記錄集合的 NSID。",
+        "rkey": "記錄鍵。",
+        "cid": "記錄版本的 CID。如果未指定，則傳回最新版本。"
+      }
+    },
+    "com.atproto.repo.importRepo": {
+      "main": "以 CAR 檔案的形式匯入儲存庫。需要設定 Content-Length HTTP 標頭。"
+    },
+    "com.atproto.repo.listMissingBlobs": {
+      "main": "返回請求帳戶缺失的 blob 列表。用於帳戶遷移流程。"
+    },
+    "com.atproto.repo.listRecords": {
+      "main": "列出儲存庫中符合特定集合的一系列記錄。不需要身份驗證。",
+      "parameters": {
+        "repo": "倉庫的控制代碼或 DID。",
+        "collection": "記錄類型的 NSID。",
+        "limit": "要返回的記錄數。",
+        "reverse": "反轉返回記錄順序的標誌。"
+      }
+    },
+    "com.atproto.repo.putRecord": {
+      "main": "撰寫儲存庫記錄，視需要建立或更新記錄。需要驗證，由 PDS 實現。",
+      "properties": {
+        "repo": "存儲庫的句柄或 DID（又稱為當前帳戶）。",
+        "collection": "記錄集合的 NSID。",
+        "rkey": "記錄金鑰。",
+        "validate": "可設定為 'false' 以略過記錄資料的詞彙表結構描述驗證、'true' 以要求驗證，或保留未設定以僅對已知詞彙表進行驗證。",
+        "record": "要寫入的記錄。",
+        "swapRecord": "與先前的記錄按 CID 進行比較和交換。警告：可為空和可選欄位；可能會導致 golang 實現出現問題",
+        "swapCommit": "與前一次提交（按 CID）進行比較和交換。"
+      }
+    },
+    "com.atproto.repo.uploadBlob": {
+      "main": "上傳新的二進位大型物件，以便從存儲庫記錄中引用。如果二進位大型物件在時間窗口內（例如分鐘）未被引用，它將被刪除。二進位大型物件限制（MIME 類型、大小等）在創建引用時強制執行。需要身份驗證，由 PDS 實施。"
+    },
+    "com.atproto.server.activateAccount": {
+      "main": "啟用目前已停用的帳戶。用於在帳戶的存儲庫匯入且身分設定後完成帳戶遷移。"
+    },
+    "com.atproto.server.checkAccountStatus": {
+      "main": "返回帳戶的狀態，特別是與導入或恢復相關的狀態。可在帳戶遷移過程中多次調用。需要身份驗證，且只能針對自己調用。"
+    },
+    "com.atproto.server.confirmEmail": {
+      "main": "使用來自 com.atproto.server.requestEmailConfirmation 的令牌確認電子郵件。"
+    },
+    "com.atproto.server.createAccount": {
+      "main": "創建帳戶。由 PDS 實施。",
+      "properties": {
+        "handle": "要求的帳戶控制代碼。",
+        "did": "預先存在的 atproto DID，正在匯入到新帳戶。",
+        "password": "初始帳戶密碼。可能需要符合特定實例的密碼強度要求。",
+        "recoveryKey": "DID PLC 輪換金鑰（又稱恢復金鑰）應包含在 PLC 建立操作中。",
+        "plcOp": "一份已簽署的 DID PLC 操作，將作為將現有帳戶匯入此實例的一部分提交。注意：當完整帳戶遷移實現時，此選填欄位可能會被更新。"
+      }
+    },
+    "com.atproto.server.createAppPassword": {
+      "main": "建立應用程式密碼。",
+      "properties": {
+        "name": "應用程式密碼的簡稱，以幫助區分它們。",
+        "privileged": "如果應用密碼對可能敏感的帳戶狀態具有「特殊權限」存取權限。供受信任的用戶端使用。"
+      }
+    },
+    "com.atproto.server.createInviteCode": {
+      "main": "建立邀請碼。"
+    },
+    "com.atproto.server.createInviteCodes": {
+      "main": "建立邀請碼。"
+    },
+    "com.atproto.server.createSession": {
+      "main": "建立驗證工作階段。",
+      "properties": {
+        "identifier": "伺服器為驗證使用者支援的句柄或其他識別碼。",
+        "allowTakendown": "當為真時，針對被下架的帳戶將返回具有狹義範圍令牌的有效回應，而不是拋出錯誤"
+      }
+    },
+    "com.atproto.server.deactivateAccount": {
+      "main": "停用目前活躍的帳戶。停止提供儲存庫服務，並在重新啟用之前停止對儲存庫的未來寫入。用於在新主機上啟用帳戶後，完成與舊主機的帳戶遷移。",
+      "properties": {
+        "deleteAfter": "關於伺服器應在刪除已停用帳戶前保留多長時間的建議。"
+      }
+    },
+    "com.atproto.server.deleteAccount": {
+      "main": "使用令牌和密碼刪除參與者的帳戶。只能在請求刪除令牌後才能調用。需要身份驗證。"
+    },
+    "com.atproto.server.deleteSession": {
+      "main": "刪除目前的工作階段。需要身份驗證。"
+    },
+    "com.atproto.server.describeServer": {
+      "main": "描述伺服器的帳戶建立需求和功能。由 PDS 實現。",
+      "properties": {
+        "inviteCodeRequired": "如果為真，則在此實例上建立帳戶必須提供邀請代碼。",
+        "phoneVerificationRequired": "如果為真，則必須提供電話驗證令牌才能在此實例上建立帳戶。",
+        "availableUserDomains": "可用於帳戶句柄的域名後綴列表。",
+        "links": "服務政策文件的網址。",
+        "contact": "聯絡資訊"
+      }
+    },
+    "com.atproto.server.getAccountInviteCodes": {
+      "main": "取得目前帳戶的所有邀請碼。需要身份驗證。",
+      "parameters": {
+        "createAvailable": "控制是否應建立任何新的「已獲得」但未「建立」的邀請。"
+      }
+    },
+    "com.atproto.server.getServiceAuth": {
+      "main": "代表請求方的 DID 取得所要求服務的簽署令牌。",
+      "parameters": {
+        "aud": "服務的 DID，令牌將用於對其進行身份驗證",
+        "exp": "JWT 過期的 Unix 紀元秒數。預設為未來 60 秒。服務可能會根據所請求的範圍對令牌實施某些時間限制。",
+        "lxm": "綞彙表 (XRPC) 方法以綁定所請求的權杖"
+      }
+    },
+    "com.atproto.server.getSession": {
+      "main": "取得目前驗證工作階段的資訊。需要驗證。",
+      "properties": {
+        "status": "如果 active=false，此選用欄位表示帳戶不作用的可能原因。如果 active=false 且未提供狀態，則主機對為何不再託管存放庫不做任何聲明。"
+      }
+    },
+    "com.atproto.server.listAppPasswords": {
+      "main": "列出所有應用密碼。"
+    },
+    "com.atproto.server.refreshSession": {
+      "main": "刷新驗證工作階段。需要使用「refreshJwt」（不是「accessJwt」）進行驗證。",
+      "properties": {
+        "status": "帳戶的託管狀態。如果未指定，則假設為「活躍」。"
+      }
+    },
+    "com.atproto.server.requestAccountDelete": {
+      "main": "通過電子郵件啟動用戶帳戶刪除。"
+    },
+    "com.atproto.server.requestEmailConfirmation": {
+      "main": "請求一封包含驗證碼的電子郵件以確認電子郵件所有權。"
+    },
+    "com.atproto.server.requestEmailUpdate": {
+      "main": "請求令牌以更新電郵。"
+    },
+    "com.atproto.server.requestPasswordReset": {
+      "main": "透過電子郵件啟動使用者帳戶密碼重設。"
+    },
+    "com.atproto.server.reserveSigningKey": {
+      "main": "保留一個 repo 簽署密鑰，用於帳戶建立。這是必要的，以便在帳戶遷移期間可以建構 DID PLC 更新操作。公開且不需要驗證；由 PDS 實現。注意：當實施完整帳戶遷移時，此端點可能會改變。",
+      "properties": {
+        "did": "要保留金鑰的 DID。"
+      }
+    },
+    "com.atproto.server.resetPassword": {
+      "main": "使用令牌重設使用者帳戶密碼。"
+    },
+    "com.atproto.server.revokeAppPassword": {
+      "main": "按名稱撤銷應用程式密碼。"
+    },
+    "com.atproto.server.updateEmail": {
+      "main": "更新帳戶的電子郵件。",
+      "properties": {
+        "token": "如果帳戶的電子郵件已被確認，則需要來自 com.atproto.server.requestEmailUpdate 的令牌。"
+      }
+    },
+    "com.atproto.sync.getBlob": {
+      "main": "取得與給定帳戶相關聯的 blob。傳回原始上傳的完整 blob。不需要驗證；由 PDS 實現。",
+      "parameters": {
+        "did": "帳戶的 DID。",
+        "cid": "要獲取的 blob 的 CID"
+      }
+    },
+    "com.atproto.sync.getBlocks": {
+      "main": "從給定的儲存庫按 CID 取得資料塊。例如，中間 MST 節點或記錄。不需要驗證；由 PDS 實現。",
+      "parameters": {
+        "did": "儲存庫的 DID。"
+      }
+    },
+    "com.atproto.sync.getHostStatus": {
+      "main": "返回服務器所使用的指定上遊主機的相關信息。由中繼器實現。",
+      "properties": {
+        "seq": "最近的儲存庫串流事件序號。可能滯後於實際的串流處理（例如，持久化的遊標不在記憶體遊標中）。",
+        "accountCount": "與上游主機相關聯的伺服器帳戶數量。請注意，上游可能實際上有更多帳戶。"
+      },
+      "parameters": {
+        "hostname": "被查詢的主機（例如 PDS 或中繼）的主機名稱。"
+      }
+    },
+    "com.atproto.sync.getLatestCommit": {
+      "main": "取得指定倉庫的目前提交 CID 和修訂版本。不需要身份驗證。",
+      "parameters": {
+        "did": "儲存庫的 DID。"
+      }
+    },
+    "com.atproto.sync.getRecord": {
+      "main": "取得證明倉庫目前版本中記錄存在或不存在所需的資料塊。不需要身份驗證。",
+      "parameters": {
+        "did": "該倉庫的 DID。",
+        "rkey": "記錄鑰匙"
+      }
+    },
+    "com.atproto.sync.getRepo": {
+      "main": "下載儲存庫匯出為 CAR 檔案。可選擇只匯出自上一個修訂版本以來的「差異」。不需要身份驗證；由 PDS 實現。",
+      "parameters": {
+        "did": "存儲庫的 DID。",
+        "since": "用於建立差異比較的儲存庫修訂版本 ('rev')。"
+      }
+    },
+    "com.atproto.sync.getRepoStatus": {
+      "main": "取得存放庫在此伺服器上的託管狀態。預期由 PDS 和中繼器實現。",
+      "properties": {
+        "status": "如果 active=false，此可選欄位表示帳戶不活躍的可能原因。如果 active=false 且未提供狀態，則主機不聲稱說明為何不再託管該儲存庫。",
+        "rev": "可選欄位，如果 active=true，則為目前的儲存庫修訂版本"
+      },
+      "parameters": {
+        "did": "該倉庫的 DID。"
+      }
+    },
+    "com.atproto.sync.listBlobs": {
+      "main": "列出帳戶的 blob CID，自從某個回購版本後。不需要身份驗證；由 PDS 實現。",
+      "parameters": {
+        "did": "儲存庫的 DID。",
+        "since": "自選修訂存儲庫以列出自那時起的 Blob。"
+      }
+    },
+    "com.atproto.sync.listHosts": {
+      "main": "列舉此服務所使用的上游主機（例如 PDS 或中繼實例）。由中繼實現。",
+      "properties": {
+        "hosts": "排序順序未正式指定。建議的順序是按主機首次被伺服器看到的時間，最舊的優先。"
+      }
+    },
+    "com.atproto.sync.listHosts.host": {
+      "properties": {
+        "hostname": "伺服器的主機名稱；不是 URL（無配置方案）",
+        "seq": "最近的儲存庫串流事件序列號。可能落後於實際串流處理（例如，持久化遊標不是記憶體中的遊標）。"
+      }
+    },
+    "com.atproto.sync.listRepos": {
+      "main": "列舉此服務託管的所有儲存庫的所有 DID、rev 和 commit CID。不需要驗證；由 PDS 和 Relay 實施。"
+    },
+    "com.atproto.sync.listRepos.repo": {
+      "properties": {
+        "head": "當前倉庫提交 CID",
+        "status": "若 active=false，此選用欄位會指示帳戶未啟用的可能原因。若 active=false 且未提供狀態，則主機不會聲稱為何不再託管該儲存庫。"
+      }
+    },
+    "com.atproto.sync.listReposByCollection": {
+      "main": "列舉所有具有給定集合 NSID 記錄的 DID。",
+      "parameters": {
+        "limit": "回應集的最大大小。建議在列舉大型 DID 列表時設定較大的最大值 (1000+)。"
+      }
+    },
+    "com.atproto.sync.notifyOfUpdate": {
+      "main": "通知爬蟲服務有最近的更新，爬蟲應該繼續進行。預期用途是在儲存庫流事件之間的間隙導致爬蟲服務斷開連接後使用。不需要驗證；由 Relay 實現。已棄用：直接使用 com.atproto.sync.requestCrawl",
+      "properties": {
+        "hostname": "目前正在通知更新的服務（通常是PDS）的主機名稱。"
+      }
+    },
+    "com.atproto.sync.requestCrawl": {
+      "main": "請求服務以持續爬取託管的倉庫。預期的使用方式是新的 PDS 實例向中繼站聲明其存在。不需要身份驗證。",
+      "properties": {
+        "hostname": "目前請求被爬取的服務（例如 PDS）的主機名稱。"
+      }
+    },
+    "com.atproto.sync.subscribeRepos": {
+      "main": "倉庫事件流，又稱為 Firehose 端點。輸出所有目前伺服器上所有倉庫的提交記錄（包含差異資料）和身份更新事件。詳細資訊請參閱 atproto 規範，了解流程序列、倉庫版本控制、CAR 差異格式等內容。公開服務，無需驗證；由 PDS 和 Relay 實現。",
+      "parameters": {
+        "cursor": "要回填的最後已知事件序列號。"
+      }
+    },
+    "com.atproto.sync.subscribeRepos.account": {
+      "main": "代表帳戶在主機上的狀態變化（例如 PDS 或 Relay）。此事件的語義是該狀態位於發出事件的主機上，不一定是目前活躍的 PDS 上的狀態。例如，Relay 下線會發出 active=false 的下線事件，即使 PDS 仍然活躍。",
+      "properties": {
+        "active": "表示該帳戶具有一個存放庫，可從發出此事件的主機中獲取。",
+        "status": "如果 active=false，此可選欄位表示帳戶未啟用的原因。"
+      }
+    },
+    "com.atproto.sync.subscribeRepos.commit": {
+      "main": "代表存儲庫狀態的更新。請注意，允許空提交，其中不包括存儲庫數據的任何更改，但會更新修訂版本和簽名。",
+      "properties": {
+        "seq": "此訊息的串流序列號。",
+        "repo": "此事件所來自的存儲庫。請注意，所有其他消息類型都將此字段命名為「did」。",
+        "commit": "儲存庫提交物件 CID。",
+        "rev": "發出的提交的修訂版本。請注意，此資訊也在區塊中包含的提交物件中，除非這是 tooBig 事件。",
+        "since": "此倉庫最後發出的提交的修訂版本（如果有的話）。",
+        "blocks": "包含相關區塊的 CAR 文件，作為與先前儲存庫狀態的差異。提交必須作為一個區塊包含，且提交區塊的 CID 必須是 CAR 標頭「roots」列表中的第一個條目。",
+        "prevData": "此儲存庫中前一個提交的 MST 樹的根 CID（由此消息中的「since」修訂欄位表示）。對應於儲存庫提交物件中的「data」欄位。注意：此欄位對於 firehose 的「歸納」版本實質上是必需的。",
+        "time": "此訊息最初廣播時的時間戳。"
+      }
+    },
+    "com.atproto.sync.subscribeRepos.identity": {
+      "main": "代表帳戶身份的更改。可能是更新的用戶名、簽署密鑰或 PDS 託管端點。作為對所有下游服務的提示，以刷新其身份快取。",
+      "properties": {
+        "handle": "帳戶的目前識別碼，或如驗證失敗則為「handle.invalid」。此欄位為選填，可能已驗證或從上游來源傳入。PDS 與中繼器的語義和行為可能在未來演變；如需詳細資訊，請參閱 atproto 規範。"
+      }
+    },
+    "com.atproto.sync.subscribeRepos.repoOp": {
+      "main": "一個儲存庫操作，即單一記錄的變異。",
+      "properties": {
+        "cid": "對於建立和更新，新記錄的 CID。對於刪除，null。",
+        "prev": "對於更新和刪除操作，需要提供之前的記錄 CID（用於歸納式消防水帶所需）。對於創建操作，不應定義此字段。"
+      }
+    },
+    "com.atproto.sync.subscribeRepos.sync": {
+      "main": "將存儲庫更新至新狀態，但不一定在消防栓上包含該狀態。用於從破損的提交流、數據丟失事件中恢復，或在上游主機不知道存儲庫最近狀態的情況下使用。",
+      "properties": {
+        "seq": "此消息的流序列號。",
+        "did": "此儲存庫事件對應的帳戶。必須與提交物件中的帳戶相符。",
+        "blocks": "包含提交的 CAR 檔案，作為一個區塊。CAR 標頭必須將提交區塊 CID 作為第一個「根」。",
+        "rev": "提交的修訂版本。此值必須與提交對象中的值相匹配。",
+        "time": "此訊息最初廣播時的時間戳記。"
+      }
+    },
+    "tools.ozone.communication.createTemplate": {
+      "main": "建立新的、可重複使用的通訊（目前為電子郵件）範本的行政操作。",
+      "properties": {
+        "name": "範本名稱。",
+        "contentMarkdown": "範本的內容，支援 markdown，可以包含變數佔位符。",
+        "subject": "訊息的主旨，用於電郵中。",
+        "lang": "訊息語言。",
+        "createdBy": "創建模板的用戶的 DID。"
+      }
+    },
+    "tools.ozone.communication.defs.templateView": {
+      "properties": {
+        "name": "樣板的名稱。",
+        "subject": "範本的內容，可以包含markdown和變數佔位符。",
+        "contentMarkdown": "郵件主題，在電子郵件中使用。",
+        "lang": "訊息語言。",
+        "lastUpdatedBy": "最後更新範本的使用者的 DID。"
+      }
+    },
+    "tools.ozone.communication.deleteTemplate": {
+      "main": "刪除通訊範本。"
+    },
+    "tools.ozone.communication.listTemplates": {
+      "main": "取得所有通訊範本的清單。"
+    },
+    "tools.ozone.communication.updateTemplate": {
+      "main": "更新現有通信模板的管理操作。允許傳遞部分字段以僅修補特定字段。",
+      "properties": {
+        "id": "要更新的樣板 ID。",
+        "name": "範本的名稱。",
+        "lang": "訊息語言。",
+        "contentMarkdown": "範本的內容，支援markdown，可包含變數佔位符。",
+        "subject": "訊息的主題，用於電子郵件。",
+        "updatedBy": "更新範本的使用者的 DID。"
+      }
+    },
+    "tools.ozone.hosting.getAccountHistory": {
+      "main": "取得帳戶歷史記錄，例如更新的電郵地址或其他身份信息的日誌。"
+    },
+    "tools.ozone.moderation.defs.accountEvent": {
+      "main": "在儲存庫主題上記錄帳戶狀態相關事件。通常由自動調節器從消防軟管中捕獲，並發送到臭氧層進行歷史追蹤。",
+      "properties": {
+        "active": "表示該帳戶具有可以從發出此事件的主機中取得的儲存庫。"
+      }
+    },
+    "tools.ozone.moderation.defs.accountStats": {
+      "main": "特定帳戶主體的統計信息",
+      "properties": {
+        "reportCount": "帳戶上的報告總數",
+        "appealCount": "帳戶審核行為的申訴總數",
+        "suspendCount": "帳戶被暫停的次數",
+        "escalateCount": "帳戶被升級的次數",
+        "takedownCount": "帳戶被下架的次數"
+      }
+    },
+    "tools.ozone.moderation.defs.identityEvent": {
+      "main": "在存儲庫主體上記錄身份相關事件。通常由自動調節系統從消防水帶中捕獲，並發送到臭氧層進行歷史追蹤。"
+    },
+    "tools.ozone.moderation.defs.modEventAcknowledge": {
+      "properties": {
+        "acknowledgeAccountSubjects": "如果為真，將解決（確認）此帳戶編寫的內容上的所有其他報告。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventComment": {
+      "main": "為主題添加評論。空評論將清除任何先前設置的置頂評論。",
+      "properties": {
+        "sticky": "讓評論在主題上保持持久。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventDivert": {
+      "main": "將記錄的blob轉向第三方服務進行進一步掃描/標記"
+    },
+    "tools.ozone.moderation.defs.modEventEmail": {
+      "main": "保留寄出給使用者電子郵件的記錄",
+      "properties": {
+        "subjectLine": "發送給用戶的電郵主旨行。",
+        "content": "發送給使用者的電子郵件內容。",
+        "comment": "關於外傳通訊的額外備註。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventLabel": {
+      "main": "在主體上應用/否定標籤",
+      "properties": {
+        "durationInHours": "表示標籤在主體上保留的時間長度。僅適用於正在新增的標籤。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventMute": {
+      "main": "靜音關於某個主題的傳入報告",
+      "properties": {
+        "durationInHours": "指示主題應保持靜音多長時間。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventMuteReporter": {
+      "main": "靜音來自帳戶的傳入報告",
+      "properties": {
+        "durationInHours": "指示帳戶應該保持靜音多長時間。此處的虛假值表示永久靜音。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventPriorityScore": {
+      "main": "設定主題的優先級分數。較高的分數表示較高的優先級。"
+    },
+    "tools.ozone.moderation.defs.modEventReport": {
+      "main": "報告一個主題",
+      "properties": {
+        "isReporterMuted": "如果報告者在事件發生時被禁言報告，請設定為 true。這些報告不會影響主體的 reviewState。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventResolveAppeal": {
+      "main": "解決關於一個主題的上訴",
+      "properties": {
+        "comment": "描述解析度。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventReverseTakedown": {
+      "main": "撤銷對某主體的下架行動",
+      "properties": {
+        "comment": "描述逆轉背後的原因。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventTag": {
+      "main": "在主題上添加/移除標籤",
+      "properties": {
+        "add": "要新增到主旨的標籤。如果已存在，將不會重複。",
+        "remove": "要從主旨中移除的標籤。如果標籤不存在則忽略，不會重複。",
+        "comment": "關於已添加/已移除標籤的附加評論。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventTakedown": {
+      "main": "永久或暫時地關閉一個主題",
+      "properties": {
+        "durationInHours": "表示刪除應該在多長時間內有效，然後自動過期。",
+        "acknowledgeAccountSubjects": "如果為真，將解決（確認）該帳戶撰寫的所有其他內容報告。",
+        "policies": "推動該決定的政策名稱/關鍵字。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventUnmute": {
+      "main": "取消靜音主體上的動作",
+      "properties": {
+        "comment": "描述反轉背後的理由。"
+      }
+    },
+    "tools.ozone.moderation.defs.modEventUnmuteReporter": {
+      "main": "取消靜音來自帳戶的傳入報告",
+      "properties": {
+        "comment": "描述逆轉背後的推理。"
+      }
+    },
+    "tools.ozone.moderation.defs.recordEvent": {
+      "main": "在記錄主體上記錄生命週期事件。通常由自動化模組從消防水帶捕捉並發送到臭氧層進行歷史追蹤。"
+    },
+    "tools.ozone.moderation.defs.recordsStats": {
+      "main": "關於一組記錄主體項目的統計資料",
+      "properties": {
+        "totalReports": "集合中項目報告數量的累積和",
+        "reportedCount": "至少被報告過一次的項目數量",
+        "escalatedCount": "至少被提升一次的項目數量",
+        "appealedCount": "至少上訴過一次的項目數量",
+        "subjectCount": "集合中的項目總數",
+        "pendingCount": "目前處於「reviewOpen」或「reviewEscalated」狀態的項目數量",
+        "processedCount": "目前處於「reviewNone」或「reviewClosed」狀態的項目數量",
+        "takendownCount": "目前被下架的項目數量"
+      }
+    },
+    "tools.ozone.moderation.defs.reporterStats": {
+      "properties": {
+        "accountReportCount": "用戶對帳戶所提交的報告總數。",
+        "recordReportCount": "用戶對記錄所提交的報告總數。",
+        "reportedAccountCount": "用戶報告的帳戶總數。",
+        "reportedRecordCount": "用戶報告的記錄總數。",
+        "takendownAccountCount": "因使用者舉報而被關閉的帳戶總數。",
+        "takendownRecordCount": "因使用者舉報而被移除的記錄總數。",
+        "labeledAccountCount": "作為使用者報告結果而被標記的帳戶總數。",
+        "labeledRecordCount": "用戶報告所產生的標籤記錄總數。"
+      }
+    },
+    "tools.ozone.moderation.defs.reviewClosed": {
+      "main": "主持人審查狀態：已關閉。表示該主題已由主持人審查並解決"
+    },
+    "tools.ozone.moderation.defs.reviewEscalated": {
+      "main": "主持人審查主題的狀態：已上報。表示該主題已被主持人上報以供審查"
+    },
+    "tools.ozone.moderation.defs.reviewNone": {
+      "main": "主持人審查主題的狀態：不必要。表示該主題目前不需要審查，但可能有一些與審核相關的中繼資料可用於它。"
+    },
+    "tools.ozone.moderation.defs.reviewOpen": {
+      "main": "版主審核狀態：開啟。表示該主題需要由版主審核。"
+    },
+    "tools.ozone.moderation.defs.subjectStatusView": {
+      "properties": {
+        "updatedAt": "時間戳記，參考上次對該主題的審核狀態進行更新的時間",
+        "createdAt": "時間戳記參考第一個影響主題的審核狀態事件已發出",
+        "comment": "關於主題的粘性評論。",
+        "priorityScore": "代表優先級別的數值。分數越高，優先級別越高。",
+        "lastAppealedAt": "時間戳記，引用主體作者對版主操作提出異議的時間",
+        "appealed": "「真」表示先前採取的版主操作遭到內容作者的申訴。「假」表示上次申訴已由版主解決。",
+        "accountStats": "與帳戶主體相關的統計數據",
+        "recordsStats": "與該科目帳戶撰寫的記錄科目相關的統計資訊"
+      }
+    },
+    "tools.ozone.moderation.defs.subjectView": {
+      "main": "主題的詳細視圖。對於記錄主題，將返回作者的儲存庫和個人資料。"
+    },
+    "tools.ozone.moderation.emitEvent": {
+      "main": "對演員採取審核行動。"
+    },
+    "tools.ozone.moderation.getEvent": {
+      "main": "取得審核事件的詳細資訊。"
+    },
+    "tools.ozone.moderation.getRecord": {
+      "main": "取得記錄的詳細資訊。"
+    },
+    "tools.ozone.moderation.getRecords": {
+      "main": "取得一些記錄的詳細資訊。"
+    },
+    "tools.ozone.moderation.getRepo": {
+      "main": "取得關於儲存庫的詳細資訊。"
+    },
+    "tools.ozone.moderation.getReporterStats": {
+      "main": "取得使用者清單的報告者統計資料。"
+    },
+    "tools.ozone.moderation.getRepos": {
+      "main": "取得一些存放庫的詳細資訊。"
+    },
+    "tools.ozone.moderation.getSubjects": {
+      "main": "取得科目的詳細資訊。"
+    },
+    "tools.ozone.moderation.queryEvents": {
+      "main": "列出與主題相關的仲裁事件。",
+      "parameters": {
+        "types": "事件的類型（完整限定字符串，格式為 tools.ozone.moderation.defs#modEvent<name>）以進行篩選。如果未指定，將返回所有事件。",
+        "sortDirection": "事件的排序方向。預設為建立時間戳記的遞減順序。",
+        "createdAfter": "檢索在給定時間戳之後建立的事件",
+        "createdBefore": "檢索在給定時間戳記之前建立的事件",
+        "collections": "如果指定，將只返回主體屬於給定集合的事件。當 subjectType 設置為「帳戶」時，此項將被忽略。",
+        "subjectType": "如果指定，將只返回主體為給定類型（帳戶或記錄）的事件。當設定為「帳戶」時，將忽略「集合」參數。當設定 includeAllUserRecords 或 subject 時，將忽略此參數。",
+        "includeAllUserRecords": "若為真，則會返回 did 擁有的所有記錄類型（貼文、列表、個人檔案等）或來自給定「collections」參數的記錄上的事件。",
+        "hasComment": "如果為真，則只返回具有評論的事件",
+        "comment": "如果指定，只返回包含該關鍵字的評論的事件。使用 || 分隔符來使用多個關鍵字並使用 OR 條件進行匹配。",
+        "addedLabels": "如果指定，只會返回添加了所有這些標籤的事件",
+        "removedLabels": "如果指定，僅返回移除了所有這些標籤的事件",
+        "addedTags": "如果指定，只返回添加了所有這些標籤的事件",
+        "removedTags": "如果指定，僅返回移除了所有這些標籤的事件"
+      }
+    },
+    "tools.ozone.moderation.queryStatuses": {
+      "main": "查看主題的審核狀態（記錄或倉庫）。",
+      "parameters": {
+        "queueCount": "審核者使用的隊列數量。主題將分散在所有隊列中。",
+        "queueIndex": "用於從中取得主題的佇列索引。僅在指定 queueCount 值時有效。",
+        "queueSeed": "一個播種機，用於打亂/平衡隊列項目。",
+        "includeAllUserRecords": "將返回屬於 'subject' 參數中指定帳戶的所有主題，或來自給定 'collections' 參數的主題。",
+        "subject": "取得狀態的主體。",
+        "comment": "根據關鍵字從評論中搜尋主題",
+        "reportedAfter": "給定時間戳記之後報告的搜尋主題",
+        "reportedBefore": "搜尋在給定時間戳記之前報告的主題",
+        "reviewedAfter": "搜尋在給定時間戳記之後檢閱的主題",
+        "hostingDeletedAfter": "搜尋在給定時間戳之後刪除關聯記錄/帳戶的主題",
+        "hostingDeletedBefore": "搜尋在指定時間戳記之前刪除相關記錄/帳戶的主旨",
+        "hostingUpdatedAfter": "搜尋在給定時間戳記之後更新關聯記錄/帳戶的主題",
+        "hostingUpdatedBefore": "搜尋相關記錄/帳戶在指定時間戳記之前被更新的主旨",
+        "hostingStatuses": "按相關記錄/帳戶的狀態搜尋主題",
+        "reviewedBefore": "搜尋在給定時間戳記之前審閱的主題",
+        "includeMuted": "根據預設，我們不會在結果中包含已靜音的主題。將此設定為 true 以包含它們。",
+        "onlyMuted": "設定為 true 時，只會返回被靜音的主旨和報告者。",
+        "reviewState": "指定在獲取特定狀態的科目時的時間",
+        "lastReviewedBy": "取得由特定版主審查的所有主題狀態",
+        "takendown": "獲取被下架的科目",
+        "appealed": "取得未解決上訴狀態的科目",
+        "collections": "如果指定，將返回屬於給定集合的主體。當 subjectType 設置為「account」時，將忽略此項。",
+        "subjectType": "如果指定，將返回給定類型（帳戶或記錄）的主體。當此設置為「帳戶」時，「集合」參數將被忽略。當設置 includeAllUserRecords 或 subject 時，這將被忽略。",
+        "minAccountSuspendCount": "如果指定，只會返回屬於至少有此數量暫停次數的帳戶的主體。",
+        "minReportedRecordsCount": "如果指定，將只返回屬於至少有這麼多筆報告紀錄的帳戶的主體。",
+        "minTakendownRecordsCount": "如果指定，只會返回屬於至少有這麼多被移除記錄的帳戶的主體。",
+        "minPriorityScore": "如果指定，只會返回優先級分數值高於給定值的科目。"
+      }
+    },
+    "tools.ozone.moderation.searchRepos": {
+      "main": "根據搜尋詞彙尋找存放庫。"
+    },
+    "tools.ozone.server.getConfig": {
+      "main": "取得臭氧伺服器配置的詳細資訊。",
+      "properties": {
+        "verifierDid": "用於驗證的驗證器的識別碼。"
+      }
+    },
+    "tools.ozone.set.addValues": {
+      "main": "將值新增至特定集合。嘗試將值新增至不存在的集合將導致錯誤。",
+      "properties": {
+        "name": "要添加值的集合的名稱",
+        "values": "要添加到集合中的字符串值數組"
+      }
+    },
+    "tools.ozone.set.deleteSet": {
+      "main": "刪除整個集合。嘗試刪除不存在的集合將導致錯誤。",
+      "properties": {
+        "name": "要刪除的集合名稱"
+      }
+    },
+    "tools.ozone.set.deleteValues": {
+      "main": "從特定集合中刪除值。嘗試刪除不在集合中的值不會導致錯誤。",
+      "properties": {
+        "name": "要刪除值的集合的名稱",
+        "values": "要從集合中刪除的字符串值數組"
+      }
+    },
+    "tools.ozone.set.getValues": {
+      "main": "取得特定集合及其值"
+    },
+    "tools.ozone.set.querySets": {
+      "main": "查詢可用的集合",
+      "parameters": {
+        "sortDirection": "默認為名稱欄位的遞增順序。"
+      }
+    },
+    "tools.ozone.set.upsertSet": {
+      "main": "建立或更新集合中繼資料"
+    },
+    "tools.ozone.setting.listOptions": {
+      "main": "列出設定並可選擇性地篩選",
+      "parameters": {
+        "prefix": "按前綴篩選鍵",
+        "keys": "僅篩選指定的鍵。如果提供了前綴，則忽略此項。"
+      }
+    },
+    "tools.ozone.setting.removeOptions": {
+      "main": "按鍵刪除設定"
+    },
+    "tools.ozone.setting.upsertOption": {
+      "main": "建立或更新設定選項"
+    },
+    "tools.ozone.signature.findCorrelation": {
+      "main": "尋找 2 個或以上帳戶之間的所有相關威脅特徵。"
+    },
+    "tools.ozone.signature.findRelatedAccounts": {
+      "main": "取得與根帳戶共享某些相符威脅特徵的帳戶。"
+    },
+    "tools.ozone.signature.searchAccounts": {
+      "main": "搜尋符合一個或多個威脅簽名值的帳戶。"
+    },
+    "tools.ozone.team.addMember": {
+      "main": "向臭氧團隊添加成員。需要管理員角色。"
+    },
+    "tools.ozone.team.defs.roleAdmin": {
+      "main": "管理員角色。最高級別的存取權限，可以執行所有操作。"
+    },
+    "tools.ozone.team.defs.roleModerator": {
+      "main": "主持人角色。可以執行大多數操作。"
+    },
+    "tools.ozone.team.defs.roleTriage": {
+      "main": "分類角色。主要用於監控和升級問題。"
+    },
+    "tools.ozone.team.defs.roleVerifier": {
+      "main": "驗證者角色。僅允許發行驗證。"
+    },
+    "tools.ozone.team.deleteMember": {
+      "main": "從臭氧團隊中刪除成員。需要管理員角色。"
+    },
+    "tools.ozone.team.listMembers": {
+      "main": "列出所有有權訪問臭氧服務的成員。"
+    },
+    "tools.ozone.team.updateMember": {
+      "main": "更新臭氧服務中的成員。需要管理員角色。"
+    },
+    "tools.ozone.verification.defs.verificationView": {
+      "main": "相關主體的驗證數據。",
+      "properties": {
+        "issuer": "發出此驗證的使用者。",
+        "uri": "驗證記錄的 AT-URI。",
+        "subject": "驗證的主題。",
+        "handle": "驗證應用於該時刻的主題句柄，在查看時可能不同。驗證僅在目前句柄與驗證時的句柄相符時才有效。",
+        "displayName": "驗證時所應用主體的顯示名稱，在檢視時可能有所不同。只有當前的顯示名稱與驗證時的名稱相符，驗證才有效。",
+        "createdAt": "驗證建立時的時間戳記。",
+        "revokeReason": "描述撤銷的原因，也表示驗證不再有效。",
+        "revokedAt": "驗證被撤銷時的時間戳記。",
+        "revokedBy": "撤銷此驗證的使用者。"
+      }
+    },
+    "tools.ozone.verification.grantVerifications": {
+      "main": "授予多個主體的驗證。允許一次批量處理最多 100 個驗證。",
+      "properties": {
+        "verifications": "要處理的驗證請求陣列"
+      }
+    },
+    "tools.ozone.verification.grantVerifications.grantError": {
+      "main": "驗證失敗的錯誤物件。",
+      "properties": {
+        "error": "描述失敗原因的錯誤訊息。",
+        "subject": "被驗證的主體的識別碼"
+      }
+    },
+    "tools.ozone.verification.grantVerifications.verificationInput": {
+      "properties": {
+        "subject": "被驗證主題的 did",
+        "handle": "驗證時適用於主體的識別碼。",
+        "displayName": "驗證時適用的主體顯示名稱。",
+        "createdAt": "用於驗證記錄的時間戳。未指定時默認為當前時間。"
+      }
+    },
+    "tools.ozone.verification.listVerifications": {
+      "main": "列表驗證",
+      "parameters": {
+        "cursor": "分頁遊標",
+        "limit": "返回結果的最大數量",
+        "createdAfter": "篩選在此時間戳後建立的驗證",
+        "createdBefore": "篩選在此時間戳之前建立的驗證",
+        "issuers": "篩選特定發行者的驗證",
+        "subjects": "篩選到特定的已驗證 DIDs",
+        "sortDirection": "建立日期的排序方向",
+        "isRevoked": "篩選已撤銷或未撤銷的驗證。預設情況下，包含兩者。"
+      }
+    },
+    "tools.ozone.verification.revokeVerifications": {
+      "main": "批次撤銷先前授予的驗證，每批最多 100 個。",
+      "properties": {
+        "uris": "要撤銷的驗證記錄 URI 陣列",
+        "revokeReason": "撤銷驗證的原因。這是可選的，如果不需要可以省略。"
+      }
+    },
+    "tools.ozone.verification.revokeVerifications.revokeError": {
+      "main": "撤銷失敗的錯誤物件",
+      "properties": {
+        "uri": "未能撤銷的驗證記錄的 AT-URI。",
+        "error": "撤銷期間發生的錯誤描述。"
+      }
+    }
+  }
 }

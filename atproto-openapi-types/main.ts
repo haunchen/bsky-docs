@@ -128,13 +128,15 @@ for await (const entry of entries) {
   }
 }
 
+// 取得翻譯後的 info
+const translatedInfo = i18n.getInfo();
+
 const api: OpenAPIV3_1.Document = {
   openapi: "3.1.0",
   info: {
-    title: "AT Protocol XRPC API",
-    summary:
-      "Conversion of AT Protocol's lexicons to OpenAPI's schema format.",
-    description: "This section contains HTTP API reference docs for Bluesky and AT Protocol lexicons. Generate a bearer token to test API calls directly from the docs.",
+    title: translatedInfo.title,
+    summary: translatedInfo.summary,
+    description: translatedInfo.description,
     version: "0.0.0", // This will be a living document for now, so no versioning yet
   },
   servers: [],

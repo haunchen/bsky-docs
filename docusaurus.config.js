@@ -30,7 +30,15 @@ const config = {
   // to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: "en",
-    locales: ["en"],
+    locales: ["en", "zh-TW"],
+    localeConfigs: {
+      en: {
+        label: "English",
+      },
+      "zh-TW": {
+        label: "繁體中文",
+      },
+    },
   },
   plugins: [
     "@docusaurus/plugin-ideal-image",
@@ -101,6 +109,10 @@ const config = {
           {
             href: "https://github.com/bluesky-social",
             label: "GitHub",
+            position: "right",
+          },
+          {
+            type: "localeDropdown",
             position: "right",
           },
         ],
